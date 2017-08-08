@@ -1,2 +1,2 @@
 # Interactive Documentation
-# [API Reference|api-reference]
+# [[API Reference|api-reference]]
