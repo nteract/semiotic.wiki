@@ -1,16 +1,16 @@
 ## Frames
-XYFrame
-ResponsiveXYFrame
-ORFrame
-ResponsiveORFrame
-NetworkFrame
-ResponsiveNetworkFrame
+* XYFrame
+* ResponsiveXYFrame
+* ORFrame
+* ResponsiveORFrame
+* NetworkFrame
+* ResponsiveNetworkFrame
 
 ## Marks
-Mark
-DividedLine
+* Mark
+* DividedLine
 
 ## Miscellaneous
-Axis
-Brush
-Minimap
+* Axis
+* Brush
+* Minimap
