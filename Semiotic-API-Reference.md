@@ -1,5 +1,5 @@
 ## Frames
-* XYFrame
+* [[XYFrame|xyframe]]
 * ResponsiveXYFrame
 * ORFrame
 * ResponsiveORFrame
