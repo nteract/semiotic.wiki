@@ -1,16 +1,17 @@
 ## Frames
 * [[XYFrame|xyframe]]
-* ResponsiveXYFrame
-* ORFrame
-* ResponsiveORFrame
-* NetworkFrame
-* ResponsiveNetworkFrame
+* [[ResponsiveXYFrame|responsivexyframe]]
+* [[ORFrame|orframe]]
+* [[ResponsiveORFrame|responsiveorframe]]
+* [[NetworkFrame|networkframe]]
+* [[ResponsiveNetworkFrame|responsivenetworkframe]]
+* [[MinimapXYFrame|minimapxyframe]]
 
 ## Marks
-* Mark
-* DividedLine
+* [[Mark|mark]]
+* [[DividedLine|dividedline]]
 
 ## Miscellaneous
-* Axis
-* Brush
-* Minimap
+* [[Axis|axis]]
+* [[Brush|brush]]
+* [[Minimap|minimap]]
