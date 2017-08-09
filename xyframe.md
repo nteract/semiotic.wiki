@@ -20,8 +20,8 @@
     - [points: array](#points-array)
     - [pointStyle: function or object](#pointstyle-function-or-object)
     - [pointClass: string or function](#pointclass-string-or-function)
-  - [canvasPoints: bool or function](#canvaspoints-bool-or-function)
-  - [customPointMark: function or JSX](#custompointmark-function-or-jsx)
+    - [canvasPoints: bool or function](#canvaspoints-bool-or-function)
+    - [customPointMark: function or JSX](#custompointmark-function-or-jsx)
   - [Line Rendering](#line-rendering)
     - [lines: array](#lines-array)
     - [lineDataAccessor: string or function (defaults to "coordinates")](#linedataaccessor-string-or-function-defaults-to-coordinates)
@@ -29,7 +29,7 @@
     - [lineStyle: function or object](#linestyle-function-or-object)
     - [lineClass: string or function](#lineclass-string-or-function)
     - [lineIDAccessor: function or string (defaults to `"id"`)](#lineidaccessor-function-or-string-defaults-to-id)
-  - [customLineMark: function](#customlinemark-function)
+    - [customLineMark: function](#customlinemark-function)
     - [canvasLines: bool or function](#canvaslines-bool-or-function)
     - [defined: function](#defined-function)
   - [Area Rendering](#area-rendering)
@@ -37,7 +37,7 @@
     - [areaDataAccessor: string or function (defaults to "coordinates")](#areadataaccessor-string-or-function-defaults-to-coordinates)
     - [areaStyle: function or object](#areastyle-function-or-object)
     - [areaClass: string or function](#areaclass-string-or-function)
-  - [canvasAreas: bool or function](#canvasareas-bool-or-function)
+    - [canvasAreas: bool or function](#canvasareas-bool-or-function)
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: function](#tooltipcontent-function)
     - [axes: array](#axes-array)
@@ -52,14 +52,14 @@
     - [customHoverBehavior: function](#customhoverbehavior-function)
     - [customClickBehavior: function](#customclickbehavior-function)
     - [customDoubleclickBehavior: function](#customdoubleclickbehavior-function)
-  - [interaction: object](#interaction-object)
+    - [interaction: object](#interaction-object)
   - [Miscellaneous](#miscellaneous)
     - [dataVersion: string](#dataversion-string)
     - [name: string](#name-string)
     - [position: array](#position-array)
     - [additionalDefs: array or JSX](#additionaldefs-array-or-jsx)
-  - [download: bool](#download-bool)
-  - [downloadFields: array](#downloadfields-array)
+    - [download: bool](#download-bool)
+    - [downloadFields: array](#downloadfields-array)
 
 A [[`<Frame>`|frame]] that displays continuous data along the x and y axis--time series, points and areas. Arrays of line data are sent to `lines`, arrays of area data are sent to the `areas` property and arrays of points are sent to the `points` property. Rendering and styling is based on corresponding properties.
 
@@ -123,10 +123,10 @@ A style object or function that returns a style object applied to each point.
 ### pointClass: string or function
 A string or function that returns a string that is appended to the class of each point
 
-## canvasPoints: bool or function
+### canvasPoints: bool or function
 A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
 
-## customPointMark: function or JSX
+### customPointMark: function or JSX
 A JSX or a function that returns JSX for the marker for each point (otherwise marks use a `<Mark markType="circle" />`). pointStyle is then applied to the custom mark, but only at the top level so if you want to make multipart graphical objects, have the customPointMark declare the style.
 
 ```js
@@ -159,7 +159,7 @@ A string or function that returns a string that is appended to the class of each
 ### lineIDAccessor: function or string (defaults to `"id"`)
 A string indicating an attribute key or a function returning value that indicates the ID of the line. This is used to place annotations at a particular position along a line.
 
-## customLineMark: function
+### customLineMark: function
 A function that returns the JSX for each line, so that you can use DividedLines or other line generators taking advantage of the frame's settings.
 
 ### canvasLines: bool or function
@@ -183,7 +183,7 @@ A style object or function that returns a style object applied to each area.
 ### areaClass: string or function
 A string or function that returns a string that is appended to the class of each area.
 
-## canvasAreas: bool or function
+### canvasAreas: bool or function
 A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
 
 ## Annotation and Decoration
@@ -225,7 +225,7 @@ A function to fire on click that passes the data being hovered over.
 ### customDoubleclickBehavior: function
 A function to fire on doubleclick that passes the data being hovered over.
 
-## interaction: object
+### interaction: object
 An object passed to the interaction layer that is currently only used to determine whether to activate the XY brush, its settings, and the actions to fire on its start, brush and end events. Used under the hood in `MinimapXYFrame` to enable the functionality in the minimap.
 
 ## Miscellaneous
@@ -242,8 +242,8 @@ Just an offset and hardly ever useful
 ### additionalDefs: array or JSX
 A JSX or array of JSX to be injected into the visualization layer's SVG `defs`.
 
-## download: bool
+### download: bool
 Enable a download button to download the data as a CSV
 
-## downloadFields: array
+### downloadFields: array
 The field keys to download from each datapoint. By default, the CSV download only shows the x and y values.
