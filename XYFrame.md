@@ -22,7 +22,7 @@ import { XYFrame } from 'semiotic'
     - [xScaleType: {_d3-scale_}](#xscaletype-d3-scale)
     - [yScaleType: {_d3-scale_}](#yscaletype-d3-scale)
     - [xExtent: {[_min_, _max_]}](#xextent-min-max)
-    - [yExtent: array,](#yextent-array)
+    - [yExtent: {[_min_, _max_]}](#yextent-min-max)
     - [invertX: bool](#invertx-bool)
     - [invertY: bool](#inverty-bool)
     - [showLinePoints: bool](#showlinepoints-bool)
@@ -144,7 +144,7 @@ Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the y axis. Defau
 ```
 
 ### xExtent: {[_min_, _max_]}
-If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis. The array may contain two numbers, or it can contain a number and an undefined value, if you only want to set the min or max extent.
+If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
 
 ```html
 <!-- min and max values set -->
@@ -154,8 +154,16 @@ If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis
 <XYFrame xExtent={[20, undefined]} ... />
 ```
 
-### yExtent: array,
-As `xExtent` but sets it for the y axis.
+### yExtent: {[_min_, _max_]}
+If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
+
+```html
+<!-- min and max values set -->
+<XYFrame xExtent={[0,500]} ... />
+
+<!-- only min value set -->
+<XYFrame xExtent={[undefined, 350]} ... />
+```
 
 ### invertX: bool
 Flip X so that the min is on top
