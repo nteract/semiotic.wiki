@@ -19,7 +19,7 @@ import { XYFrame } from 'semiotic'
     - [size: {[_width_, _height_]}](#size-width-height)
     - [xAccessor: {_string_ | _function_}](#xaccessor-string--function)
     - [yAccessor: {_string_ | _function_}](#yaccessor-string--function)
-    - [title: {_string_ | _object_}](#title-string--jsx)
+    - [title: {_string_ | _JSX_}](#title-string--jsx)
     - [margin: {_number_ | _object_}](#margin-number--object)
     - [xScaleType: {_d3-scale_}](#xscaletype-d3-scale)
     - [yScaleType: {_d3-scale_}](#yscaletype-d3-scale)
