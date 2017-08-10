@@ -77,7 +77,7 @@ import { XYFrame } from 'semiotic'
 ## General Properties
 
 ### size: {[_width_, _height_]}
-If size is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively.
+If _size_ is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively.
 
 Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
 
@@ -86,7 +86,7 @@ Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_
 ```
 
 ### xAccessor: {_string_ | _function_}
-If xAccessor is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _x_ value(s). A function can also be used to access the _x_ value(s).
+If _xAccessor_ is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _x_ value(s). A function can also be used to access the _x_ value(s).
 
 ```html
 <!-- String option -->
@@ -99,7 +99,7 @@ If xAccessor is specified, determines how _x_ values are accessed from the data 
 ```
 
 ### yAccessor: {_string_ | _function_} 
-If yAccessor is specified, determines how _y_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _y_ value(s). A function can also be used to access the _y_ value(s).
+If _yAccessor_ is specified, determines how _y_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _y_ value(s). A function can also be used to access the _y_ value(s).
 
 ```html
 <!-- String option -->
