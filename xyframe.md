@@ -76,7 +76,7 @@ import { XYFrame } from 'semiotic'
 
 ## General Properties
 
-### size: [width: number, height: number]
+### size: [*width*: <font color="blue">number</font>, *height*: number]
 If size is specified, sets the width and height of the frame from the array of values. The array must contain two values which represents the width and height, respectively.
 Note: *Margin* will not be added to the frame size. It's more like CSS *padding*.
 
