@@ -76,16 +76,37 @@ import { XYFrame } from 'semiotic'
 
 ## General Properties
 
-### size: ([_width_, _height_])
+### size: {[_width_, _height_]}
 If size is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively.
 
 Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
 
-### xAccessor: string or function
+```html
+<XYFrame size={[500,500]} ... />
+```
+
+### xAccessor: {_string_ | _function_}
+If xAccessor is specified, sets the x value accessor to a string if 
 A string (if the property of an object) or a function (if something more complex than that) which determines the x location of the data being displayed on the frame.
 
-### yAccessor: string or function
-Same but for y location.
+```html
+<!-- String option -->
+<XYFrame xAccessor={"x"} ... />
+
+<!-- Function option -->
+<XYFrame xAccessor={d => d.x} ... />
+```
+
+### yAccessor: {_string_ | _function_}
+If yAccessor is specified, sets the y value accessor to a string, if 
+
+```html
+<!-- String option -->
+<XYFrame yAccessor={"y"} ... />
+
+<!-- Function option -->
+<XYFrame yAccessor={d => d.y} ... />
+```
 
 ### title: string or object
 The title (either a string or JSX) to appear centered at the top of the chart.
