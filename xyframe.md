@@ -6,7 +6,7 @@ A `<Frame>` that displays continuous data along the x and y axis. Examples inclu
 import { XYFrame } from 'semiotic'
 
 <XYFrame
-   points={pointsDataArray}
+   points={[{price: 1.25, size: 15}, {price: 2.25, size: 12}, ...]}
    pointStyle={{ fill: "blue" }}
    xAccessor={"price"}
    yAccessor={"size"}
