@@ -8,7 +8,7 @@
     - [xAccessor: string or function](#xaccessor-string--function)
     - [yAccessor: string or function](#yaccessor-string--function)
     - [title: string or object](#title-string--jsx)
-    - [margin: number or object](#margin-number-or-object)
+    - [margin: number or object](#margin-number--object)
     - [xScaleType: function](#xscaletype-function)
     - [yScaleType: function](#yscaletype-function)
     - [xExtent: array](#xextent-array)
