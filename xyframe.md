@@ -1,6 +1,6 @@
 # &lt;XYFrame>
 
-A `<Frame>` that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on the corresponding properties.
+A `<Frame>` that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on each element's corresponding properties.
 
 ```js
 import { XYFrame } from 'semiotic'
