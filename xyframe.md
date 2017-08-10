@@ -86,7 +86,7 @@ Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_
 ```
 
 ### xAccessor: {_string_ | _function_}
-If xAccessor is specified, determines how x values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the x value(s). A function can also be used to access the x value(s).
+If xAccessor is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _x_ value(s). A function can also be used to access the _x_ value(s).
 
 ```html
 <!-- String option -->
@@ -99,7 +99,7 @@ If xAccessor is specified, determines how x values are accessed from the data ar
 ```
 
 ### yAccessor: {_string_ | _function_} 
-If yAccessor is specified, determines how y values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the y value(s). A function can also be used to access the y value(s).
+If yAccessor is specified, determines how _y_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _y_ value(s). A function can also be used to access the _y_ value(s).
 
 ```html
 <!-- String option -->
