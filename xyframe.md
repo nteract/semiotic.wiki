@@ -111,8 +111,12 @@ If _yAccessor_ is specified, determines how _y_ values are accessed from the dat
 <XYFrame yAccessor={d => d[1]} ... />
 ```
 
-### title: string or object
-The title (either a string or JSX) to appear centered at the top of the chart.
+### title: {string | JSX}
+If _title_ is specified, sets the text for the chart title, which appears centered at the top of the chart. The title can be either a string or JSX object.
+
+```html
+<XYFrame title={"Chart Title"} ... />
+```
 
 ### margin: number or object
 The value (applied equally to all sides) or object of `{ top: 5, bottom: 10, left: 15, right: 20 }` format to set the margins.
