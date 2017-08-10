@@ -111,7 +111,7 @@ If _yAccessor_ is specified, determines how _y_ values are accessed from the dat
 <XYFrame yAccessor={d => d[1]} ... />
 ```
 
-### title: {string | JSX}
+### title: {_string_ | _JSX_}
 If _title_ is specified, sets the text for the chart title, which appears centered at the top of the chart. The title can be either a string or JSX object.
 
 ```html
@@ -121,8 +121,16 @@ If _title_ is specified, sets the text for the chart title, which appears center
 <!-- JSX option -->
 ```
 
-### margin: number or object
-The value (applied equally to all sides) or object of `{ top: 5, bottom: 10, left: 15, right: 20 }` format to set the margins.
+### margin: {_number_ | _object_}
+If _margin_ is specified, sets the margin(s) on the frame. The margin can be set to one number, which is applied equally to all sides, or as an object.
+
+```html
+<!-- Single number option -->
+<XYFrame margin={10} ... />
+
+<!-- Object option -->
+<XYFrame margin={{ top: 5, bottom: 10, left: 15, right: 20 }} ... />
+```
 
 ### xScaleType: function
 Custom D3v4 scale for the x axis. Defaults to `scaleLinear()`.
