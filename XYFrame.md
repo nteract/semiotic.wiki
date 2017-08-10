@@ -148,7 +148,7 @@ If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis
 
 ```html
 <!-- min and max values set -->
-<XYFrame xExtent={[20, 250]} ... />
+<XYFrame xExtent={[20,250]} ... />
 
 <!-- only min value set -->
 <XYFrame xExtent={[20, undefined]} ... />
