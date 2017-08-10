@@ -86,15 +86,17 @@ Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_
 ```
 
 ### xAccessor: {_string_ | _function_}
-If xAccessor is specified, sets the x value accessor to a string if 
+If xAccessor is specified, determines how x values are accessed from the data array. The xAccessor is either a string to a string if 
 A string (if the property of an object) or a function (if something more complex than that) which determines the x location of the data being displayed on the frame.
 
 ```html
 <!-- String option -->
+<!-- e.g. data=[{x: 1, y: 2}, {x:2, y: 4}, ... ] -->
 <XYFrame xAccessor={"x"} ... />
 
 <!-- Function option -->
-<XYFrame xAccessor={d => d.x} ... />
+<!-- e.g. data=[[1, 2], [2, 4], ... ] -->
+<XYFrame xAccessor={d => d[0]} ... />
 ```
 
 ### yAccessor: {_string_ | _function_}
@@ -102,10 +104,12 @@ If yAccessor is specified, sets the y value accessor to a string, if
 
 ```html
 <!-- String option -->
+<!-- e.g. data=[{x: 1, y: 2}, {x: 2, y: 4}, ... ] -->
 <XYFrame yAccessor={"y"} ... />
 
 <!-- Function option -->
-<XYFrame yAccessor={d => d.y} ... />
+<!-- e.g. data=[[1, 2], [2, 4], ... ] -->
+<XYFrame yAccessor={d => d[1]} ... />
 ```
 
 ### title: string or object
