@@ -144,7 +144,7 @@ Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the y axis. Defau
 ```
 
 ### xExtent: {[_min_, _max_]}
-If _xExtent_ is specified, sets the _min_ and _max_ value for the _x_ axis. The array may contain two numbers, or it can contain a number and an undefined value, if you only want to set the min or max extent.
+If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis. The array may contain two numbers, or it can contain a number and an undefined value, if you only want to set the min or max extent.
 
 ```html
 <!-- min and max values set -->
