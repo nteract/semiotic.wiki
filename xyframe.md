@@ -76,7 +76,7 @@ import { XYFrame } from 'semiotic'
 
 ## General Properties
 
-### size: {[_width_, _height_]}
+### size: {[_width_, _height_]} {#size-array}
 If _size_ is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively.
 
 Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
