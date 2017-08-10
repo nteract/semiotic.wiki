@@ -76,8 +76,9 @@ import { XYFrame } from 'semiotic'
 
 ## General Properties
 
-### size: array
-A two-piece array of `[width, height]` of the total size of the frame (margin will not be added to this, so it's more like the `padding` of CSS)
+### size: [width: number, height: number]
+If size is specified, sets the width and height of the frame from the array of values. The array must contain two values which represents the width and height, respectively.
+Note: *Margin* will not be added to the frame size. It's more like CSS *padding*.
 
 ### xAccessor: string or function
 A string (if the property of an object) or a function (if something more complex than that) which determines the x location of the data being displayed on the frame.
