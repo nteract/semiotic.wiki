@@ -132,11 +132,19 @@ If _margin_ is specified, sets the margin(s) on the frame. The margin can be set
 <XYFrame margin={{ top: 5, bottom: 10, left: 15, right: 20 }} ... />
 ```
 
-### xScaleType: function
-Custom D3v4 scale for the x axis. Defaults to `scaleLinear()`.
+### xScaleType: {_d3-scale_}
+Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the x axis. Defaults to [scaleLinear()](https://github.com/d3/d3-scale#scaleLinear).
 
-### yScaleType: function
-Custom D3v4 scale for the y axis. Defaults to `scaleLinear()`
+```html
+<XYFrame xScaleType={d3.scaleTime()} ... />
+```
+
+### yScaleType: {_d3-scale_}
+Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the y axis. Defaults to [scaleLinear()](https://github.com/d3/d3-scale#scaleLinear).
+
+```html
+<XYFrame yScaleType={d3.scaleLinear()} ... />
+```
 
 ### xExtent: array
 Two part array fixing the xExtent. You can send undefined values if you only want to fix the min or max extent.
