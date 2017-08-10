@@ -159,10 +159,10 @@ If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis
 
 ```html
 <!-- min and max values set -->
-<XYFrame xExtent={[0,500]} ... />
+<XYFrame yExtent={[0,500]} ... />
 
-<!-- only min value set -->
-<XYFrame xExtent={[undefined, 350]} ... />
+<!-- only max value set -->
+<XYFrame yExtent={[undefined, 350]} ... />
 ```
 
 ### invertX: bool
