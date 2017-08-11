@@ -202,7 +202,15 @@ function MyScatterPlot() {
 ``` 
 
 ### pointStyle: { _object_ | _function_ }
-A style object or function that returns a style object applied to each point.
+If _pointStyle_ is specified, sets the inline `style` of each point element.
+
+```html
+<!-- Object option -->
+<XYFrame pointStyle={ { fill: 'red', stroke: 'grey', strokeWidth: 1 } } ... />
+
+<!-- Function option -->
+<XYFrame pointStyle={ d => ({ fill: d.fill, stroke: d.stroke, strokeWidth: d.strokeWidth }) } ... />
+```
 
 ### pointClass: { _string_ | _function_ }
 A string or function that returns a string that is appended to the class of each point
