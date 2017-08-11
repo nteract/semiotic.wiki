@@ -165,14 +165,26 @@ If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis
 <XYFrame yExtent={[undefined, 350]} ... />
 ```
 
-### invertX: bool
-Flip X so that the min is on top
+### invertX: {_boolean_}
+If _invertX_ is specified, inverts the _x_ axis such that the _min_ and _max_ values are transposed.
 
-### invertY: bool
-Flip Y so that the min is on top
+```html
+<XYFrame invertX={true} ... />
+```
 
-### showLinePoints: bool
-Whether to show graphics for the points making up the lines or areas.
+### invertY: {_boolean_}
+If _invertY_ is specified, inverts the _y_ axis such that the _min_ and _max_ values are transposed.
+
+```html
+<XYFrame invertY={true} ... />
+```
+
+### showLinePoints: {_boolean_}
+If _showLinePoints_ is specified, displays the points that make up the line or area elements.
+
+```html
+<XYFrame showLinePoints={true} ... />
+```
 
 ## Point Rendering
 ### points: array
