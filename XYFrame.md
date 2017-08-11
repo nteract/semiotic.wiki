@@ -28,7 +28,7 @@ import { XYFrame } from 'semiotic'
     - [showLinePoints: { _boolean_ }](#showlinepoints--boolean-)
   - [Point Rendering](#point-rendering)
     - [points: { [_data_] }](#points--data-)
-    - [pointStyle: function or object](#pointstyle-function-or-object)
+    - [pointStyle: { _object_ | _function_ }](#pointstyle--object--function-)
     - [pointClass: string or function](#pointclass-string-or-function)
     - [canvasPoints: bool or function](#canvaspoints-bool-or-function)
     - [customPointMark: function or JSX](#custompointmark-function-or-jsx)
