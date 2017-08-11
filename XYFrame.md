@@ -180,7 +180,7 @@ If _invertY_ is specified, inverts the _y_ axis such that the _min_ and _max_ va
 ```
 
 ### showLinePoints: {_boolean_}
-If _showLinePoints_ is specified, displays the points that make up the line or area elements.
+If _showLinePoints_ is specified, displays the points that make up the line and/or area elements.
 
 ```html
 <XYFrame showLinePoints={true} ... />
