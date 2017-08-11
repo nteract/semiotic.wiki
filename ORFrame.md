@@ -198,6 +198,9 @@ A function that takes an annotation object and returns a JSX SVG  element. The f
 ### htmlAnnotationRules: { _function_ }
 A function that takes an annotation object and returns a JSX HTML  element. The function is sent `{ d, i, oScale, rScale, oAccessor, rAccessor, orFrameProps, adjustedPosition, adjustedSize, annotationLayer, orFrameState }`. Elements can be placed using CSS `left` and `top` and will overlay on the chart. Internally, the default annotation for tooltips uses this method.
 
+### annotationSettings: { _object_ }
+An object with `{ layout, pointSizeFunction, labelSizeFunction }` containing custom annotation settings to enable annotations bumping out of each others' way or placing them in the margins.
+
 ### backgroundGraphics: { _array_ | _JSX_ }
 A JSX or array of JSX to display behind the chart.
 
