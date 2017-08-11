@@ -238,7 +238,7 @@ If _canvasPoints_ is specified, determines whether or not to render points to ca
 ```
 
 ### customPointMark: { _function_ | _JSX_ }
-If _customPointMark_ is specified, renders a _JSX_ `<Mark>` for each point, otherwise points use `<Mark markType="circle" />`. The `customPointMark` attribute accepts a _function_ or _JSX_ that returns _JSX_ for the marker for each point. The value(s) of the [`pointStyle`](#pointstyle--object--function-) attribute is then applied to the custom mark, but only at the top level. So if you want to make multipart graphical objects, have the customPointMark declare the style.
+If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com/emeeks/semiotic/wiki/API-Reference#marks) for each point, otherwise points use `<Mark markType="circle" />`. The _customPointMark_ attribute accepts a _function_ or _JSX_ that returns _JSX_ for the marker for each point. The value(s) of the [`pointStyle`](#pointstyle--object--function-) attribute is then applied to the custom mark, but only at the top level. So if you want to make multipart graphical objects, have the customPointMark declare the style.
 
 ```js
 <XYFrame
