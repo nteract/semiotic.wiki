@@ -30,8 +30,8 @@ import { XYFrame } from 'semiotic'
     - [points: { [_data_] }](#points--data-)
     - [pointStyle: { _object_ | _function_ }](#pointstyle--object--function-)
     - [pointClass: { _string_ | _function_ }](#pointclass--string--function-)
-    - [canvasPoints: bool or function](#canvaspoints-bool-or-function)
-    - [customPointMark: function or JSX](#custompointmark-function-or-jsx)
+    - [canvasPoints: { _boolean_ | _function_ }](#canvaspoints--boolean--function-)
+    - [customPointMark: { _function_ | _JSX_ }](#custompointmark--function--jsx-)
   - [Line Rendering](#line-rendering)
     - [lines: array](#lines-array)
     - [lineDataAccessor: string or function (defaults to "coordinates")](#linedataaccessor-string-or-function-defaults-to-coordinates)
@@ -227,10 +227,18 @@ If _pointClass_ is specified, sets the css `class` of each point element.
 ```
 
 ### canvasPoints: { _boolean_ | _function_ }
-A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
+If _canvasPoints_ is specified, determines whether or not to render points to canvas instead of SVG. The _canvasPoints_ attribute accepts a boolean or a function that evaluates each point and returns a boolean.
+
+```html
+<!-- Boolean option -->
+<XYFrame canvasPoints={ true } ... />
+
+<!-- Function option -->
+<XYFrame canvasPoints={ d => d.radius === 5 } ... />
+```
 
 ### customPointMark: { _function_ | _JSX_ }
-A JSX or a function that returns JSX for the marker for each point (otherwise marks use a `<Mark markType="circle" />`). pointStyle is then applied to the custom mark, but only at the top level so if you want to make multipart graphical objects, have the customPointMark declare the style.
+If _customPointMark_ is specified, renders a _JSX_ `<Mark>` for each point, otherwise points use `<Mark markType="circle" />. The `customPointMark` attribute accepts a _function_ or _JSX_ that returns _JSX_ for the marker for each point. The value(s) of the [`pointStyle`](#pointstyle--object--function-) attribute is then applied to the custom mark, but only at the top level. So if you want to make multipart graphical objects, have the customPointMark declare the style.
 
 ```js
 <XYFrame
