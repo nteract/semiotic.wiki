@@ -188,7 +188,7 @@ If _showLinePoints_ is specified, displays the points that make up the line and/
 
 ## Point Rendering
 ### points: {[_data_]}
-An array of arrays or objects representing individual points on a chart. If you want to show points on a line or area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
+An _array_ of arrays or objects representing individual points on a chart. If you want to show points on a line or area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
 ```js
 var points = [[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]];
@@ -201,16 +201,16 @@ function MyScatterPlot() {
 }
 ``` 
 
-### pointStyle: function or object
+### pointStyle: {_object_ | _function_}
 A style object or function that returns a style object applied to each point.
 
-### pointClass: string or function
+### pointClass: {_string_ | _function_}
 A string or function that returns a string that is appended to the class of each point
 
-### canvasPoints: bool or function
+### canvasPoints: {_boolean_ | _function_}
 A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
 
-### customPointMark: function or JSX
+### customPointMark: {_function_ | _JSX_}
 A JSX or a function that returns JSX for the marker for each point (otherwise marks use a `<Mark markType="circle" />`). pointStyle is then applied to the custom mark, but only at the top level so if you want to make multipart graphical objects, have the customPointMark declare the style.
 
 ```js
