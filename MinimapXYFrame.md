@@ -21,10 +21,12 @@ minimap={
     size: [ 700, 150 ],
     axes: [ axes[1] ],
     }
+}
 ```
 
 ## XY Brush Settings for Scatterplots and Area Charts
 ```js
+minimap={
     { margin: { top: 20, bottom: 35, left: 20, right: 20 },
     lineStyle: d => ({ fill: d.color, fillOpacity: 0.5, stroke: d.color }),
     brushEnd: e => this.updateExtent(e),
@@ -32,4 +34,6 @@ minimap={
     areaStyle: areaStyleObject,
     areaType: areaTypeObject,
     size: [ 300, 300 ]
+    }
+}
 ```
