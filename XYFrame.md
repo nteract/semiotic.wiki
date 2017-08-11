@@ -54,6 +54,7 @@ import { XYFrame } from 'semiotic'
     - [annotations: array](#annotations-array)
     - [svgAnnotationRules: function](#svgannotationrules-function)
     - [htmlAnnotationRules: function](#htmlannotationrules-function)
+    - [annotationSettings: object](#annotationSettings-object)
     - [matte: bool or object](#matte-bool-or-object)
     - [backgroundGraphics: array or JSX](#backgroundgraphics-array-or-jsx)
     - [foregroundGraphics: array or JSX](#foregroundgraphics-array-or-jsx)
@@ -314,6 +315,9 @@ A function that takes an annotation object and returns a JSX SVG  element. The f
 
 ### htmlAnnotationRules: function
 A function that takes an annotation object and returns a JSX HTML  element. The function is sent `{ d, i, screenCoordinates, xScale, yScale, xAccessor, yAccessor, xyFrameProps, xyFrameState, areas, points, lines }`. Elements can be placed using CSS `left` and `top` and will overlay on the chart. Internally, the default annotation for tooltips uses this method.
+
+### annotationSettings: { _object_ }
+An object with `{ layout, pointSizeFunction, labelSizeFunction }` containing custom annotation settings to enable annotations bumping out of each others' way or placing them in the margins.
 
 ### matte: bool or object
 Whether to turn on a matte (a border that covers the margin area to hide overflow) or a JSX custom matte.
