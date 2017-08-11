@@ -211,7 +211,7 @@ If _pointStyle_ is specified, sets the inline `style` of each point element.
 <!-- Function option -->
 <XYFrame
   ... 
-  pointStyle={ d => ({ fill: d.fill, stroke: d.stroke, strokeWidth: d.strokeWidth }) } 
+  pointStyle={ d => ({ fill: d.fill, stroke: d.stroke, strokeWidth: d.strWidth }) } 
 />
 ```
 
