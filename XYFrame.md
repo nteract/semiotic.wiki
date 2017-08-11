@@ -76,7 +76,7 @@ import { XYFrame } from 'semiotic'
 ### size: { [_width_, _height_] }
 If _size_ is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively.
 
-Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
+**Note**: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
 
 ```html
 <XYFrame size={ [500,500] } ... />
@@ -237,16 +237,17 @@ If _canvasPoints_ is specified, determines whether or not to render points to ca
 <XYFrame canvasPoints={ d => d.radius === 5 } ... />
 ```
 
-### customPointMark: { _function_ | _JSX_ }
-If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com/emeeks/semiotic/wiki/API-Reference#marks) for each point, otherwise points use `<Mark markType="circle" />`. The _customPointMark_ attribute accepts a _function_ or _JSX_ that returns _JSX_ for the marker for each point. The value(s) of the [`pointStyle`](#pointstyle--object--function-) attribute is then applied to the custom mark, but only at the top level. So if you want to make multipart graphical objects, have the customPointMark declare the style.
+### customPointMark: { _JSX_ | _function_ }
+If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com/emeeks/semiotic/wiki/API-Reference#marks) for each point, otherwise points use `<Mark markType="circle" />`. The _customPointMark_ attribute accepts a _JSX_ object or _function_ that returns a _JSX_ object as the marker for each point. 
 
-```js
-<XYFrame
-   points={pointsDataArray}
-   pointStyle={{ fill: "blue" }}
-   xAccessor={"price"}
-   yAccessor={d => d.caret / d.size}
-/>
+**Note**: The value(s) of the [`pointStyle`](#pointstyle--object--function-) attribute is then applied to the custom mark, but only at the top level. So if you want to make multipart graphical objects, have the customPointMark declare the style.
+
+```html
+<!-- JSX option -->
+<XYFrame customPointMark={ <Mark markType="rect" /> } ... />
+
+<!-- Function option -->
+<XYFrame customPointMark={ d => (<Mark markType="rect" />) } ... />
 ```
 
 ## Line Rendering
