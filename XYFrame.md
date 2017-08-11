@@ -1,4 +1,4 @@
-A [`<Frame>`](https://github.com/emeeks/semiotic/wiki/API-Reference#frames) that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on each element's corresponding properties.
+A [`<Frame>`](https://github.com/emeeks/semiotic/wiki/API-Reference#frames) that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, line, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on each element's corresponding properties.
 
 ```js
 import { XYFrame } from 'semiotic'
