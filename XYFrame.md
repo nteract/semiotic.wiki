@@ -31,7 +31,7 @@ import { XYFrame } from 'semiotic'
     - [pointStyle: { _object_ | _function_ }](#pointstyle--object--function-)
     - [pointClass: { _string_ | _function_ }](#pointclass--string--function-)
     - [canvasPoints: { _boolean_ | _function_ }](#canvaspoints--boolean--function-)
-    - [customPointMark: { _function_ | _JSX_ }](#custompointmark--function--jsx-)
+    - [customPointMark: { _JSX_ | _function_ }](#custompointmark--jsx--function-)
   - [Line Rendering](#line-rendering)
     - [lines: array](#lines-array)
     - [lineDataAccessor: string or function (defaults to "coordinates")](#linedataaccessor-string-or-function-defaults-to-coordinates)
