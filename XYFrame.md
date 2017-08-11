@@ -29,7 +29,7 @@ import { XYFrame } from 'semiotic'
   - [Point Rendering](#point-rendering)
     - [points: { [_data_] }](#points--data-)
     - [pointStyle: { _object_ | _function_ }](#pointstyle--object--function-)
-    - [pointClass: string or function](#pointclass-string-or-function)
+    - [pointClass: { _string_ | _function_ }](#pointclass--string--function-)
     - [canvasPoints: bool or function](#canvaspoints-bool-or-function)
     - [customPointMark: function or JSX](#custompointmark-function-or-jsx)
   - [Line Rendering](#line-rendering)
@@ -206,7 +206,7 @@ If _pointStyle_ is specified, sets the inline `style` of each point element.
 
 ```html
 <!-- Object option -->
-<XYFrame pointStyle={ { fill: 'red', stroke: 'grey', strokeWidth: 1 } } ... />
+<XYFrame pointStyle={ { fill: "red", stroke: "grey", strokeWidth: 1 } } ... />
 
 <!-- Function option -->
 <XYFrame
@@ -216,7 +216,15 @@ If _pointStyle_ is specified, sets the inline `style` of each point element.
 ```
 
 ### pointClass: { _string_ | _function_ }
-A string or function that returns a string that is appended to the class of each point
+If _pointClass_ is specified, sets the css `class` of each point element. 
+
+```html
+<!-- String option -->
+<XYFrame pointClass={ "scatter-points" } ... />
+
+<!-- Function option -->
+<XYFrame pointClass={ d => d.className } ... />
+```
 
 ### canvasPoints: { _boolean_ | _function_ }
 A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
