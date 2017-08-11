@@ -130,14 +130,14 @@ If _margin_ is specified, sets the margin(s) on the frame. The margin can be set
 ```
 
 ### xScaleType: {_d3-scale_}
-Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the x axis. Defaults to [scaleLinear()](https://github.com/d3/d3-scale#scaleLinear).
+Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the _x_ axis. Defaults to [`scaleLinear()`](https://github.com/d3/d3-scale#scaleLinear).
 
 ```html
 <XYFrame xScaleType={d3.scaleTime()} ... />
 ```
 
 ### yScaleType: {_d3-scale_}
-Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the y axis. Defaults to [scaleLinear()](https://github.com/d3/d3-scale#scaleLinear).
+Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the _y_ axis. Defaults to [`scaleLinear()`](https://github.com/d3/d3-scale#scaleLinear).
 
 ```html
 <XYFrame yScaleType={d3.scaleLinear()} ... />
