@@ -27,7 +27,7 @@ import { XYFrame } from 'semiotic'
     - [invertY: {_boolean_}](#inverty-boolean)
     - [showLinePoints: {_boolean_}](#showlinepoints-boolean)
   - [Point Rendering](#point-rendering)
-    - [points: array](#points-array)
+    - [points: {[_data_]}](#points-data)
     - [pointStyle: function or object](#pointstyle-function-or-object)
     - [pointClass: string or function](#pointclass-string-or-function)
     - [canvasPoints: bool or function](#canvaspoints-bool-or-function)
@@ -187,9 +187,19 @@ If _showLinePoints_ is specified, displays the points that make up the line and/
 ```
 
 ## Point Rendering
-### points: array
+### points: {[_data_]}
+An array of arrays or objects representing individual points on a chart. If you want to show points on a line or area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
-An array of objects representing individual points on a chart. If you want to show points on a line, use the `showLinePoints` property.
+```js
+var points = [[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]];
+
+function MyScatterPlot() {
+  return <XYFrame 
+           xAccessor={d => d[0]} 
+           yAccessor={d => d[1]}
+           points={points} />;
+}
+``` 
 
 ### pointStyle: function or object
 A style object or function that returns a style object applied to each point.
