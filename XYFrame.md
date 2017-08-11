@@ -227,7 +227,7 @@ If _pointClass_ is specified, sets the css `class` of each point element.
 ```
 
 ### canvasPoints: { _boolean_ | _function_ }
-If _canvasPoints_ is specified, determines whether or not to render points to canvas instead of SVG. The _canvasPoints_ attribute accepts a boolean or a function that evaluates each point and returns a boolean.
+If _canvasPoints_ is specified, determines whether or not to render points to [Canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) instead of [SVG](https://developer.mozilla.org/en-US/docs/Web/SVG). The _canvasPoints_ attribute accepts a boolean or a function that evaluates each point and returns a boolean.
 
 ```html
 <!-- Boolean option -->
