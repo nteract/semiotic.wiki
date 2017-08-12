@@ -34,7 +34,7 @@ import { XYFrame } from 'semiotic'
     - [customPointMark: { _JSX_ | _function_ }](#custompointmark--jsx--function-)
   - [Line Rendering](#line-rendering)
     - [lines: { [_data_] }](#lines--data-)
-    - [lineDataAccessor: string or function (defaults to "coordinates")](#linedataaccessor-string-or-function-defaults-to-coordinates)
+    - [lineDataAccessor: { string | function }](#linedataaccessor--string--function-)
     - [customLineType: string or object](#customlinetype-string-or-object)
     - [lineStyle: function or object](#linestyle-function-or-object)
     - [lineClass: string or function](#lineclass-string-or-function)
@@ -266,9 +266,16 @@ function MyLineChart() {
 }
 ``` 
 
-### lineDataAccessor: string or function (defaults to "coordinates")
+### lineDataAccessor: { string | function }
+If _lineDataAccessor_ is specified, determines how line `coordinates` are accessed from the data array passed to the [`lines`](#lines--data-) attribute. Defaults to 
 
-The name of the attribute or the function to access the line coordinates of the line object.
+```html
+<!-- String option -->
+<XYFrame lineDataAccessor={ "lineValues" } ... />
+
+<!-- Function option -->
+<XYFrame lineDataAccessor={ d => d.lineValues } ... />
+```
 
 ### customLineType: string or object
 A string corresponding to one of the supported line types or an object with `type` corresponding to one of those strings (along with options) that determines how lines are generated.
