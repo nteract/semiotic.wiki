@@ -203,7 +203,7 @@ function MyScatterPlot() {
 ``` 
 
 ### pointStyle: { _object_ | _function_ }
-If _pointStyle_ is specified, sets the inline `style` of each point element.
+If _pointStyle_ is specified, sets the inline css `style` of each point element.
 
 ```html
 <!-- Object option -->
@@ -266,7 +266,7 @@ function MyLineChart() {
 }
 ``` 
 
-### lineDataAccessor: { string | function }
+### lineDataAccessor: { _string_ | _function_ }
 If _lineDataAccessor_ is specified, determines how line _coordinates_ are accessed from the data array passed to the [`lines`](#lines--data-) attribute. Defaults to `coordinates`.
 
 ```html
@@ -277,7 +277,7 @@ If _lineDataAccessor_ is specified, determines how line _coordinates_ are access
 <XYFrame lineDataAccessor={ d => d.lineValues } ... />
 ```
 
-### customLineType: { string | object }
+### customLineType: { _string_ | _object_ }
 If _customLineType_ is specified, renders one of the supported [line types](). The attribute accepts a _string_ corresponding to one of the supported line types or an _object_ with a `type` key and _string_ value corresponding to one of the supported line types. An optional `options` key on the _object_ that determines how the lines are generated is also supported.
 
 ```html
@@ -288,11 +288,30 @@ If _customLineType_ is specified, renders one of the supported [line types](). T
 <XYFrame customLineType={ { type: "dividedLine", options: {} } } ... />
 ```
 
-### lineStyle: function or object
-A style object or function that returns a style object applied to each line.
+### lineStyle: { _object_ | _function_ }
+If _lineStyle_ is specified, sets the inline css `style` of each line element.
 
-### lineClass: string or function
-A string or function that returns a string that is appended to the class of each line
+```html
+<!-- Object option -->
+<XYFrame lineStyle={ { stroke: "#e3e3e3", strokeWidth: 2 } } ... />
+
+<!-- Function option -->
+<XYFrame
+  ... 
+  lineStyle={ d => ({ stroke: d.stroke, strokeWidth: d.strWidth }) } 
+/>
+```
+
+### lineClass: { _string_ | _function_ }
+If _lineClass_ is specified, sets the css `class` of each line element. 
+
+```html
+<!-- String option -->
+<XYFrame pointClass={ "line" } ... />
+
+<!-- Function option -->
+<XYFrame pointClass={ d => d.className } ... />
+```
 
 ### lineIDAccessor: function or string (defaults to `"id"`)
 A string indicating an attribute key or a function returning value that indicates the ID of the line. This is used to place annotations at a particular position along a line.
