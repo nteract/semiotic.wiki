@@ -267,7 +267,7 @@ function MyLineChart() {
 ``` 
 
 ### lineDataAccessor: { string | function }
-If _lineDataAccessor_ is specified, determines how line `coordinates` are accessed from the data array passed to the [`lines`](#lines--data-) attribute. Defaults to 
+If _lineDataAccessor_ is specified, determines how line _coordinates_ are accessed from the data array passed to the [`lines`](#lines--data-) attribute. Defaults to `coordinates`.
 
 ```html
 <!-- String option -->
@@ -277,8 +277,16 @@ If _lineDataAccessor_ is specified, determines how line `coordinates` are access
 <XYFrame lineDataAccessor={ d => d.lineValues } ... />
 ```
 
-### customLineType: string or object
-A string corresponding to one of the supported line types or an object with `type` corresponding to one of those strings (along with options) that determines how lines are generated.
+### customLineType: { string | object }
+If _customLineType_ is specified, renders one of the supported [line types](). The attribute accepts a _string_ corresponding to one of the supported line types or an _object_ with a `type` key and _string_ value corresponding to one of the supported line types. An optional `options` key on the _object_ that determines how the lines are generated is also supported.
+
+```html
+<!-- String option -->
+<XYFrame customLineType={ "dividedLine" } ... />
+
+<!-- Object option -->
+<XYFrame customLineType={ { type: "dividedLine", options: {} } } ... />
+```
 
 ### lineStyle: function or object
 A style object or function that returns a style object applied to each line.
