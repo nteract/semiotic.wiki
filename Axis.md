@@ -13,17 +13,17 @@ import { Axis } from 'semiotic'
 # &lt;API Reference>
 
 - [size: {[_width_, _height_]}](#size-_width_-_height_)
+- [orient: { _string_ }](#orient-_string_)
+- [tickValues: { _array_ }](#tickvalues-_array_)
+- [ticks: { _number_ }](#ticks-_number_)
+- [tickFormat: { _function_ }](#tickformat-_function_)
+- [format: { _string_ }](#format-_string_)
+- [rotate: { _number_ }](#rotate-_number_)
+- [padding: { _number_ }](#padding-_number_)
+- [scale: { _d3-scale_ }](#scale-_d3-scale_)
 - [annotationFunction: { _function_ }](#annotationfunction-_function_)
 - [className: { _string_ }](#classname-_string_)
-- [orient: { _string_ }](#orient-_string_)
-- [rotate: { _number_ }](#rotate-_number_)
-- [scale: { _d3-scale_ }](#scale-_d3-scale_)
 - [margin: { _object_ }](#margin-_object_)
-- [format: { _string_ }](#format-_string_)
-- [tickFormat: { _function_ }](#tickformat-_function_)
-- [tickValues: { _array_ }](#tickvalues-_array_)
-- [padding: { _number_ }](#padding-_number_)
-- [ticks: { _number_ }](#ticks-_number_)
 - [name: { _string_ }](#name-_string_)
 
 ### size: {[_width_, _height_]}
