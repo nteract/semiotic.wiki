@@ -33,7 +33,7 @@ import { XYFrame } from 'semiotic'
     - [canvasPoints: { _boolean_ | _function_ }](#canvaspoints--boolean--function-)
     - [customPointMark: { _JSX_ | _function_ }](#custompointmark--jsx--function-)
   - [Line Rendering](#line-rendering)
-    - [lines: array](#lines-array)
+    - [lines: { [_data_] }](#lines--data-)
     - [lineDataAccessor: string or function (defaults to "coordinates")](#linedataaccessor-string-or-function-defaults-to-coordinates)
     - [customLineType: string or object](#customlinetype-string-or-object)
     - [lineStyle: function or object](#linestyle-function-or-object)
@@ -252,9 +252,19 @@ If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com
 ```
 
 ## Line Rendering
-### lines: array
+### lines: { [_data_] }
+An _array_ of arrays or objects representing individual points along a line. If you want to show points along the line, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
-An array of line data (an object with a property that is an array of points).
+```js
+var lines = [[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]];
+
+function MyLineChart() {
+  return <XYFrame 
+           xAccessor={ d => d[0] } 
+           yAccessor={ d => d[1] }
+           points={ lines } />;
+}
+``` 
 
 ### lineDataAccessor: string or function (defaults to "coordinates")
 
