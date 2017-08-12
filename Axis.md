@@ -33,6 +33,70 @@ If _size_ is specified, sets the width and height of the axis from the array of 
 <Axis size={[500,500]} ... />
 ```
 
+### orient: { _string_ }
+
+One of: `left`, `right`, `top`, `bottom`. Determines the position of the axis.
+
+```html
+<Axis orient="left" ... />
+```
+
+### tickValues: { _array_ }
+
+An explicit array of values where you want the ticks to display. This must be in a format that can be processed by the assigned scale.
+
+```html
+<Axis tickValues={[1,2,3,4,5]} ... />
+```
+
+### ticks: { _number_ }
+ 
+A suggested number of ticks to display.
+
+```html
+<Axis ticks={4} ... />
+```
+
+### tickFormat: { _function_ }
+
+A function that takes a tick value and returns the formatted tick value. Overrides `format` if both are set.
+
+```html
+<Axis tickFormat={d => `${d} bunnies` } ... />
+```
+
+### format: { _string_ }
+
+The numeral.js style formatting string for tick values.
+
+```html
+<Axis format={"0.[0]a"} ... />
+```
+
+### rotate: { _number_ }
+
+The rotation of the tick values (the text representing the value of the tick line).
+
+```html
+<Axis rotate={45} ... />
+```
+
+### padding: { _number_ }
+ 
+The space in pixels between the start of the tick line and the tick value.
+
+```html
+<Axis padding={10} ... />
+```
+
+### scale: { _d3-scale_ }
+
+The rotation of the tick values (the text representing the value of the tick line).
+
+```html
+<Axis scale={scaleLinear().domain([0,1]).range([0,500])} ... />
+```
+
 ### annotationFunction: { _function_ }
 
 If _annotationFunction_ is assigned a function, it activates a hoverable region above the axis which places a line corresponding to the position of the cursor, and fires the function when you click with the value hovered over. This is useful for setting threshold annotations or measuring the data before or past a certain value.
@@ -49,75 +113,12 @@ Appended to the class of the <g> element.
 <Axis className="special" ... />
 ```
 
-### orient: { _string_ }
-
-One of: `left`, `right`, `top`, `bottom`. Determines the position of the axis.
-
-```html
-<Axis orient="left" ... />
-```
-
-### rotate: { _number_ }
-
-The rotation of the tick values (the text representing the value of the tick line).
-
-```html
-<Axis rotate={45} ... />
-```
-
-### scale: { _d3-scale_ }
-
-The rotation of the tick values (the text representing the value of the tick line).
-
-```html
-<Axis scale={scaleLinear().domain([0,1]).range([0,500])} ... />
-```
-
 ### margin: { _object_ }
 
 An object of `{ left, right, top, bottom }` that is used to determine the hoverable region when `annotationFunction` is set as well as the initial and end positions of tick lines and the position of tick values.
 
 ```html
 <Axis margin={{ top: 0, left: 50, bottom: 50, right: 0 }} ... />
-```
-### format: { _string_ }
-
-The numeral.js style formatting string for tick values.
-
-```html
-<Axis format={"0.[0]a"} ... />
-```
-
-### tickFormat: { _function_ }
-
-A function that takes a tick value and returns the formatted tick value. Overrides `format` if both are set.
-
-```html
-<Axis tickFormat={d => `${d} bunnies` } ... />
-```
-
-### tickValues: { _array_ }
-
-An explicit array of values where you want the ticks to display. This must be in a format that can be processed by the assigned scale.
-
-```html
-<Axis tickValues={[1,2,3,4,5]} ... />
-```
-
-### padding: { _number_ }
- 
-The space in pixels between the start of the tick line and the tick value.
-
-```html
-<Axis padding={10} ... />
-```
-
-### ticks: { _number_ }
- 
-A suggested number of ticks to display.
-
-```html
-<Axis ticks={4} ... />
 ```
 
 ### name: { _string_ }
