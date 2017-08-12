@@ -313,7 +313,7 @@ If _lineClass_ is specified, sets the css `class` of each line element.
 <XYFrame lineClass={ d => d.className } ... />
 ```
 
-### lineIDAccessor: { _string_ | _function_ } (defaults to `"id"`)
+### lineIDAccessor: { _string_ | _function_ }
 If _lineIDAccessor_ is specified, sets the [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) attribute of the corresponding line. The _lineIDAccessor_ accepts a _string_ or a _function_ that returns a _string_ indicating the `id` name. Defaults to `"id"`.
 
 ```html
