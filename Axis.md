@@ -11,19 +11,20 @@ import { Axis } from 'semiotic'
 />
 ```
 # &lt;API Reference>
-    - [size: {[_width_, _height_]}](#size-_width_-_height_)
-    - [annotationFunction: { _function_ }](#annotationfunction-_function_)
-    - [className: { _string_ }](#classname-_string_)
-    - [orient: { _string_ }](#orient-_string_)
-    - [rotate: { _number_ }](#rotate-_number_)
-    - [scale: { _d3-scale_ }](#scale-_d3-scale_)
-    - [margin: { _object_ }](#margin-_object_)
-    - [format: { _string_ }](#format-_string_)
-    - [tickFormat: { _function_ }](#tickformat-_function_)
-    - [tickValues: { _array_ }](#tickvalues-_array_)
-    - [padding: { _number_ }](#padding-_number_)
-    - [ticks: { _number_ }](#ticks-_number_)
-    - [name: { _string_ }](#name-_string_)
+
+- [size: {[_width_, _height_]}](#size-_width_-_height_)
+- [annotationFunction: { _function_ }](#annotationfunction-_function_)
+- [className: { _string_ }](#classname-_string_)
+- [orient: { _string_ }](#orient-_string_)
+- [rotate: { _number_ }](#rotate-_number_)
+- [scale: { _d3-scale_ }](#scale-_d3-scale_)
+- [margin: { _object_ }](#margin-_object_)
+- [format: { _string_ }](#format-_string_)
+- [tickFormat: { _function_ }](#tickformat-_function_)
+- [tickValues: { _array_ }](#tickvalues-_array_)
+- [padding: { _number_ }](#padding-_number_)
+- [ticks: { _number_ }](#ticks-_number_)
+- [name: { _string_ }](#name-_string_)
 
 ### size: {[_width_, _height_]}
 If _size_ is specified, sets the width and height of the axis from the array of values. The array must contain two numbers which represents the width and height, respectively.
