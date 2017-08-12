@@ -307,14 +307,22 @@ If _lineClass_ is specified, sets the css `class` of each line element.
 
 ```html
 <!-- String option -->
-<XYFrame pointClass={ "line" } ... />
+<XYFrame lineClass={ "line" } ... />
 
 <!-- Function option -->
-<XYFrame pointClass={ d => d.className } ... />
+<XYFrame lineClass={ d => d.className } ... />
 ```
 
-### lineIDAccessor: function or string (defaults to `"id"`)
-A string indicating an attribute key or a function returning value that indicates the ID of the line. This is used to place annotations at a particular position along a line.
+### lineIDAccessor: { _string_ | _function_ } (defaults to `"id"`)
+If _lineIDAccessor_ is specified, sets the [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) attribute of the corresponding line. The _lineIDAccessor_ accepts a _string_ or a _function_ that returns a _string_ indicating the `id` name. Defaults to `"id"`.
+
+```html
+<!-- String option -->
+<XYFrame lineIDAccessor={ "myLineId" } ... />
+
+<!-- Function option -->
+<XYFrame lineIDAccessor={ d => d.id } ... />
+```
 
 ### customLineMark: function
 A function that returns the JSX for each line, so that you can use DividedLines or other line generators taking advantage of the frame's settings.
