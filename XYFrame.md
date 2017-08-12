@@ -324,14 +324,30 @@ If _lineIDAccessor_ is specified, sets the [`id`](https://developer.mozilla.org/
 <XYFrame lineIDAccessor={ d => d.id } ... />
 ```
 
-### customLineMark: function
-A function that returns the JSX for each line, so that you can use DividedLines or other line generators taking advantage of the frame's settings.
+### customLineMark: { _function_ }
+Is _customLineMark_ is specified, renders a custom _JSX_ element for each line. For example, [`<DividedLines>`]() can be used in replace of normal lines or other [line generators]() taking advantage of the `<Frame>`'s settings. The _customLineMark_ attribute accepts a function that returns a _JSX_ object
 
-### canvasLines: bool or function
-A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
+```html
+<XYFrame customLineMark={ d => (<DividedLines ... />) } ... />
+```
 
-### defined: function
-A function determining whether a gap in the line data exists.
+### canvasLines: { _boolean_ | _function_ }
+If _canvasLines_ is specified, renders line elements in [`Canvas`](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). The _canvasLines_ attribute accepts a boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to `Canvas` instead of [`SVG`](https://developer.mozilla.org/en-US/docs/Web/SVG).
+
+```html
+<!-- Boolean option -->
+<XYFrame canvasLines={ true } ... />
+
+<!-- Function option -->
+<XYFrame canvasLines={ (d, i) => } ... />
+```
+
+### defined: { _function_ }
+If _defined_ is specified, sets the accessor function that controls where the line is defined. Similar to [D3's `line.defined` API](https://github.com/d3/d3-shape/blob/master/README.md#line_defined).
+
+```html
+<XYFrame defined={ d => !isNaN(d[1]) } ... />
+```
 
 ## Area Rendering
 ### areas: array
