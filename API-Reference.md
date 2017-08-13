@@ -14,5 +14,6 @@
 
 ## Miscellaneous
 * [[Axis|axis]]
+* [[Legend|legend]]
 * [[Brush|brush]]
 * [[Minimap|minimap]]
