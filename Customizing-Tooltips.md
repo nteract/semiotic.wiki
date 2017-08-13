@@ -57,3 +57,5 @@ If you're ambitious, you could even drop another frame in the tooltip to show da
       /></div>}
 />
 ```
+
+Tooltips are processed along with any other annotation, so you can override them by writing [[custom annotation rules|Using Annotations]] to handle the `frame-hover` or `column-hover` event.
