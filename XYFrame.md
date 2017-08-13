@@ -51,6 +51,7 @@ import { XYFrame } from 'semiotic'
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: function](#tooltipcontent-function)
     - [axes: array](#axes-array)
+    - [legend: bool or object](#legend-bool-or-object)
     - [annotations: array](#annotations-array)
     - [svgAnnotationRules: function](#svgannotationrules-function)
     - [htmlAnnotationRules: function](#htmlannotationrules-function)
@@ -374,6 +375,9 @@ A function returning JSX HTML to display in the tooltip (only active if `hoverAn
 
 ### axes: array
 An array of objects that defines axes. These objects roughly correspond to the options in D3 array, with extended options such as `label`.
+
+### legend: bool or object
+A boolean or object determining whether to turn on a legend. Currently only works with line data. If set to `true`, will place a legend on the upper right corner of the chart area. Legends are 100px wide, so you can account for this in your right-hand margin. Can also take an object with `{ position }` that can be set to `"right"` to get the default behavior or `"left"` to place it on the top left corner or an array of exact XY position for the legend. The legend will automatically have items for each line, labeled with the string value that corresponds to the lineIDAccessor of the line.
 
 ### annotations: array
 An array of objects to be processed using the frame's built-in annotation rules or the custom defined rules.
