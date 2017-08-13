@@ -84,7 +84,7 @@ There's no need to pass a tickFormat to the left axis, since the values are simp
 
 From here you might want to:
 
-[[Add interactivity|General Interactivity]]
-[[Add tooltips|Customizing Tooltips]]
-[[Add annotations|Using Annotations]]
-[[Add a minimap|How to Use Minimap]]
+* [[Add interactivity|General Interactivity]]
+* [[Add tooltips|Customizing Tooltips]]
+* [[Add annotations|Using Annotations]]
+* [[Add a minimap|How to Use Minimap]]
