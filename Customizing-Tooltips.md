@@ -7,7 +7,7 @@ To turn on simple interactivity for any frame, set the `hoverAnnotation` propert
 />
 
 <!-- Point hovering for ORFrame  --!>
-<XYFrame
+<ORFrame
    pieceHoverAnnotation={true}
 />
 ```
