@@ -57,6 +57,8 @@ const data = [
 If that's the case, you'll probably want to update the `xScaleType` of the XYFrame to a scale built for time values.
 
 ```js
+import { scaleTime } from 'd3-scale'
+
 <XYFrame
    lines={data}
    xAccessor={"timestamp"}
