@@ -350,7 +350,7 @@ If _defined_ is specified, sets the accessor function that controls where the li
 ```
 
 ## Area Rendering
-### areas: { _[]_ }
+### areas: { [_data_] }
 An array of arrays or objects representing individual points on a chart. If you want to show points on an area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
 ```js
