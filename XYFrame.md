@@ -412,7 +412,6 @@ If _canvasAreas_ is specified, renders area elements in Canvas. The _canvasAreas
 ```
 
 ## Annotation and Decoration
-
 ### tooltipContent: function
 A function returning JSX HTML to display in the tooltip (only active if `hoverAnnotation` is set to `true`). The tooltip is passed the data point (which if part of a line or area will be decorated with a corresponding `parentLine` or `parentArea` pointer to that object). The content is placed on and directly above the hovered point, so take that into account when using CSS to style the position and any additional elements. You can drop any HTML into this floating div, including another frame, if you want to have data visualization in your data visualization so you can visualize while you visualize.
 
