@@ -24,7 +24,7 @@ As with other data visualization types in the various frames, [[ORFrame]] will l
 * `r`: A number determining the size of each circle's radius or a function that takes a datapoint and returns a number setting the circle's radius. Defaults to a column size and data length dependent value between 2 and 5.
 
 ### Point
-* `r`: A number determining the size of each circle's radius or a function that takes a datapoint and returns a number setting the circle's radius. Defaults to a column size and data length dependent value between 2 and 5.
+* `r`: A number determining the size of each circle's radius or a function that takes a datapoint and returns a number setting the circle's radius. Defaults to 3.
 
 ### Bar
 * `innerRadius`: A value in pixels to determine the inner radius of a chart if in _radial_ projection. Has no effect in _horizontal_ or _vertical_. 
