@@ -32,11 +32,11 @@ All bucketized summaries (violin, joy, histogram, heatmap) share the following:
 * `curve`: The `d3-shape` style curve interpolator used for the shape (defaults to `curveCatmullRom`). Not honored in radial projection.
 * `amplitude`: An amount of pixels to overflow the height into the adjoining column (defaults to `0` which is more like a Joyless Plot if you ask me).
 
-### Boxplot Settings
-Currently no available custom settings. The boxplot samples the data sent to each column, so you can send a preprocessed array of `[ min, firstQuartile, median, thirdQuartile, max ]` values and generate your own boxplot.
-
 ### Contour Settings
 Under the hood this implements `d3-contour` and passes these settings through.
 * `thresholds`: the number of thresholds for the contouring (defaults to `8`).
 * `bandwidth`: the size of the contour bandwidth (defaults to `12`).
 * `resolution`: the pixel resolution of the contouring (defaults to `1000`).
+
+### Boxplot Settings
+Currently no available custom settings. The boxplot samples the data sent to each column, so you can send a preprocessed array of `[ min, firstQuartile, median, thirdQuartile, max ]` values and generate your own boxplot.
