@@ -350,22 +350,66 @@ If _defined_ is specified, sets the accessor function that controls where the li
 ```
 
 ## Area Rendering
-### areas: array
+### areas: { _[]_ }
+An array of arrays or objects representing individual points on a chart. If you want to show points on an area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
-An array of area data (an object with a property that is an array of points).
+```js
+var points = [[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]];
 
-### areaDataAccessor: string or function (defaults to "coordinates")
+function MyAreaChart() {
+  return <XYFrame 
+           xAccessor={ d => d[0] } 
+           yAccessor={ d => d[1] }
+           areas={ points } />;
+}
+```
 
-The name of the attribute or the function to access the area coordinates of the area object.
+### areaDataAccessor: { _string_ | _function_ } 
+If _areaDataAccessor_ is specified, determines how area coordinates are accessed from the data array passed to the areas attribute. Defaults to `coordinates`.
 
-### areaStyle: function or object
-A style object or function that returns a style object applied to each area.
+```html
+<!-- String option -->
+<XYFrame areaDataAccessor={ "areaValues" } ... />
 
-### areaClass: string or function
-A string or function that returns a string that is appended to the class of each area.
+<!-- Function option -->
+<XYFrame areaDataAccessor={ d => d.areaValues } ... />
+```
 
-### canvasAreas: bool or function
-A boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to canvas instead of SVG.
+### areaStyle: { _function_ | _object_ }
+If _areaStyle_ is specified, sets the inline css style of each area element.
+
+```html
+<!-- Object option -->
+<XYFrame areaStyle={ { fill: "#e3e3e3", stroke: "#e3e3e3" } } ... />
+
+<!-- Function option -->
+<XYFrame
+  ... 
+  areaStyle={ d => ({ fill: d.fill, stroke: d.stroke }) } 
+/>
+```
+
+### areaClass: { _string_ | _function_ }
+If _areaClass_ is specified, sets the css class of each area element.
+
+```html
+<!-- String option -->
+<XYFrame areaClass={ "area" } ... />
+
+<!-- Function option -->
+<XYFrame areaClass={ d => d.className } ... />
+```
+
+### canvasAreas: { _boolean_ | _function_ }
+If _canvasAreas_ is specified, renders area elements in Canvas. The _canvasAreas_ attribute accepts a _boolean_ or a _function_ that evaluates an area and returns a boolean that determines whether or not to render the area to [`Canvas`](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) instead of [`SVG`](https://developer.mozilla.org/en-US/docs/Web/SVG).
+
+```html
+<!-- Boolean option -->
+<XYFrame canvasAreas={ true } ... />
+
+<!-- Function option -->
+<XYFrame canvasAreas={ (d, i) => } ... />
+```
 
 ## Annotation and Decoration
 
