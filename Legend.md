@@ -56,13 +56,13 @@ const lineLegendGroups = [
 ]
 
 <Legend
-   label={"Test Area Legend"}
+   title={"Test Area Legend"}
    legendGroups={areaLegendGroups}
 />
 
 <!-- Legend will automatically separate different legend groups with a thin line --!>
 <Legend
-   label={"Combined Legend"}
+   title={"Combined Legend"}
    legendGroups={[ ...lineLegendGroups, ...areaLegendGroups ]}
 />
 ```
