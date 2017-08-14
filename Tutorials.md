@@ -9,6 +9,7 @@
 * [[How to Use Minimap]]
 
 # ORFrame
+* [[type Advanced Settings]]
 * [[summaryType Advanced Settings]]
 * [[ORFrame Connectors]]
 * [[Custom ORFrame Type Functions]]
