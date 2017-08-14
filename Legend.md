@@ -16,7 +16,7 @@ The legend width. Currently only used to determine the length of the separator l
 <Legend width={100} ... />
 ```
 
-### label: { _string_ }
+### title: { _string_ }
 The legend title, a `<text>` element with classs `legend-title`.
 
 ```html
