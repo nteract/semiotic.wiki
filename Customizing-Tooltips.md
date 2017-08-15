@@ -28,12 +28,12 @@
 Semiotic automatically creates a voronoi of hoverable regions on your chart. For ORFrame, it defaults to hovering for the entire column, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to `true`.
 
 ```jsx
-<!-- Point hovering for XYFrame or NetworkFrame and column hovering for ORFrame  -->
+// Point hovering for XYFrame or NetworkFrame and column hovering for ORFrame
 <XYFrame
    hoverAnnotation={true}
 />
 
-<!-- Point hovering for ORFrame  -->
+// Point hovering for ORFrame
 <ORFrame
    pieceHoverAnnotation={true}
 />
