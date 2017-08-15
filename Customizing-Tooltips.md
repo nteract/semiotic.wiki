@@ -1,4 +1,4 @@
-To turn on tooltips for any frame:
+``To turn on tooltips for any frame:
 
 * Set the `hoverAnnotation` property to `true`
 * Add this CSS to your app:
@@ -56,7 +56,7 @@ By default, tooltips will show minimal information. If you want to adjust the co
 
 If you're ambitious, you could even drop another frame in the tooltip to show data visualization on hover:
 
-```js
+```jsx
 <XYFrame
    tooltipContent={d => <div><p>Bar Chart for: {d.name}</p>
       <ORFrame
