@@ -3,7 +3,7 @@ There are a few things you can do to enable interactivity in your Frames. All fr
 ```html
 <XYFrame
    hoverAnnotation={true}
-   tooltipContent={d => <div><p>{d.name}</p><p>{d.value}</p><p>{d.secondaryValue}</p></div>
+   tooltipContent={d => <div className="tooltip-content"><p>{d.name}</p><p>{d.value}</p><p>{d.secondaryValue}</p></div>
 />
 ```
 
