@@ -3,12 +3,10 @@ Annotations provide enormous value to charts and they're less of a challenge now
 # Further Reading
 [Making Annotations First-Class Citizens in Data Visualization](https://medium.com/@Elijah_Meeks/making-annotations-first-class-citizens-in-data-visualization-21db6383d3fe)
 
-# Built-in Annotation Processing
+# Built-in SVG Annotation Processing
 Each frame can take an array of objects with a `type` and other values passed to `annotations`. 
 
 Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`).  
-
-The only annotations that automatically produce HTML annotations are the hover annotations, everything else produces SVG annotations.
 
 ## All Frames
 * `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object.
