@@ -1,4 +1,4 @@
-``To turn on tooltips for any frame:
+To turn on tooltips for any frame:
 
 * Set the `hoverAnnotation` property to `true`
 * Add this CSS to your app:
