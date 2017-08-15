@@ -68,4 +68,4 @@ If you're ambitious, you could even drop another frame in the tooltip to show da
 />
 ```
 
-Tooltips are processed along with any other annotation, so you can override them by writing [[custom annotation rules|Using Annotations#custom-annotation-rules]] to handle the `frame-hover` or `column-hover` event.
+Tooltips are processed along with any other annotation, so you can override them by writing [[custom annotation rules|Using Annotations#htmlannotationrules--function-]] to handle the `frame-hover` or `column-hover` event.
