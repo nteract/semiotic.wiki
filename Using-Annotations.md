@@ -1,14 +1,10 @@
 Annotations provide enormous value to charts and they're less of a challenge now that solutions like [d3-annotation](http://d3-annotation.susielu.com/) are available. All frames have some shared annotation handling capabilities that let you deploy annotations easily and dynamically and even do some rudimentary label adjustment in crowded charts.
 
-An annotation is an object sent as part of the annotations array, with a type and other values. Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`).
-
 # Further Reading
 [Making Annotations First-Class Citizens in Data Visualization](https://medium.com/@Elijah_Meeks/making-annotations-first-class-citizens-in-data-visualization-21db6383d3fe)
 
 # The Annotations Array
-Each frame can take an array of objects passed to `annotations`. Under the hood, this will be combined with any dynamically generated labels (such as area labels or hover annotations) and these annotations will be processed by any custom rules you have defined for the frame (using `svgAnnotationRules` and `htmlAnnotationRules`) or otherwise by the default rules of the frame.
-
-Here's a sample array of annotations with a few different kinds for an XYFrame.
+Each frame can take an array of objects with a `type` and other values passed to `annotations`. Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`). Here's a sample array of annotations with a few different kinds for an XYFrame.
 
 ```js
 import { annotationCalloutElbow } from 'd3-svg-annotation'
