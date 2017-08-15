@@ -27,7 +27,7 @@
 
 Semiotic automatically creates a voronoi of hoverable regions on your chart. For ORFrame, it defaults to hovering for the entire column, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to `true`.
 
-```js
+```jsx
 <!-- Point hovering for XYFrame or NetworkFrame and column hovering for ORFrame  -->
 <XYFrame
    hoverAnnotation={true}
@@ -43,7 +43,7 @@ As you hover over the chart, you will see an HTML tooltip as well as an SVG circ
 
 By default, tooltips will show minimal information. If you want to adjust the content of a tooltip, use the  `tooltipContent` prop to pass JSX elements to the tooltip:
 
-```js
+```jsx
 <XYFrame
    tooltipContent={d => 
      <div className="tooltip-content" >
