@@ -47,9 +47,16 @@ TODO
 * `enclose`: Has an `ids` array with strings corresponding to values returned by the idAccessor value of nodes in this graph and will draw a minimum bounding circle around the nodes found with a label specified in the `label` value of the annotation object.
 
 # Custom Annotation Rules
-You can send objects with any `type` value to the annotations array but if they don't correspond to any built-in types, they won't display. You can write custom rules to handle those objects and also custom rules to handle the types above if you'd prefer to handle them in a different way (for instance highlighting a line on `frame-hover`). Because it's hard to tell all the different things you might want to do with an annotation, the custom rules expose not only the datapoint hovered, but also the scales and other properties of the frame.
+You can send objects with any `type` value to the annotations array but if they don't correspond to any built-in types, they **won't** display. 
+
+You can write custom rules to handle **new** types and the built-in types to override the default behavior.
+
+Use `svgAnnotationRules` or `htmlAnnotationRules` depending on the type of JSX elements you want to create. Each of these functions is called on every item in the `annotations` array sent to the Frame. If `hoverAnnotations` is `true` semiotic will append hover annotations such as `frame-hover` or `column-hover` to the array of `annotations` each function is run against. 
 
 ## Passed values
+
+Because it's hard to tell all the different things you might want to do with an annotation, the custom rules expose not only the datapoint hovered, but also the scales and other properties of the frame.
+
 * NetworkFrame: `d, i, networkFrameProps, networkFrameState, nodes, edges`
 * XYFrame: `d, i, screenCoordinates, xScale, yScale, xAccessor, yAccessor, xyFrameProps, xyFrameState, areas, points, lines`
 * ORFrame: `d, i, oScale, rScale, oAccessor, rAccessor, orFrameProps, orFrameState`
