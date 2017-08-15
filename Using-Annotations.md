@@ -3,9 +3,23 @@ Annotations provide enormous value to charts and they're less of a challenge now
 # Further Reading
 [Making Annotations First-Class Citizens in Data Visualization](https://medium.com/@Elijah_Meeks/making-annotations-first-class-citizens-in-data-visualization-21db6383d3fe)
 
-# The Annotations Array
-Each frame can take an array of objects with a `type` and other values passed to `annotations`. Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`). Here's a sample array of annotations with a few different kinds for an XYFrame.
+# Built-in Annotation Processing
+Each frame can take an array of objects with a `type` and other values passed to `annotations`. Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`). Here's a sample array of annotations with a few different kinds for an XYFrame. The only annotations that automatically produce HTML annotations are the hover annotations, everything else produces SVG annotations.
 
+## All Frames
+* `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object.
+* _function_: Any function you send as a `type` of the annotation will be expected to be one of the d3-annotation types.
+
+## XYFrame
+* `xy`: Has the data values corresponding to the x and y accessors of the frame, and will put a labeled circle with the label determined by the `label` value of the object.
+* `x`: Has a data value corresponding to the x accessor of the frame, and will put a labeled line with the label determined by the `label` value of the object.
+* `y`: Has a data value corresponding to the y accessor of the frame, and will put a labeled line with the label determined by the `label` value of the object.
+* `bounds`: Has a `bounds` property of format `[{left-x, top-y},{right-x, bottom-y}]` and will draw a rectangle around that bounding box.
+* `line`: Has a `coordinates` array with two objects in the data format of the frame and will draw a line from the first point to the second.
+* `area`: Has a `coordinates` array with objects in the data format of the frame and will draw an area with the coordinates in that array.
+* `enclose`: Has a `coordinates` array with objects in the data format of the frame and will draw a minimum bounding circle around the points in that array.
+
+Example:
 ```js
 import { annotationCalloutElbow } from 'd3-svg-annotation'
 
@@ -22,21 +36,6 @@ const variousAnnotations = [
    annotations={variousAnnotations}
 />
 ```
-# Built-in Annotation Processing
-Each frame supports a few built-in options. The only annotations that automatically produce HTML annotations are the hover annotations, everything else produces SVG annotations.
-
-## All Frames
-* `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object.
-* _function_: Any function you send as a `type` of the annotation will be expected to be one of the d3-annotation types.
-
-## XYFrame
-* `xy`: Has the data values corresponding to the x and y accessors of the frame, and will put a labeled circle with the label determined by the `label` value of the object.
-* `x`: Has a data value corresponding to the x accessor of the frame, and will put a labeled line with the label determined by the `label` value of the object.
-* `y`: Has a data value corresponding to the y accessor of the frame, and will put a labeled line with the label determined by the `label` value of the object.
-* `bounds`: Has a `bounds` property of format `[{left-x, top-y},{right-x, bottom-y}]` and will draw a rectangle around that bounding box.
-* `line`: Has a `coordinates` array with two objects in the data format of the frame and will draw a line from the first point to the second.
-* `area`: Has a `coordinates` array with objects in the data format of the frame and will draw an area with the coordinates in that array.
-* `enclose`: Has a `coordinates` array with objects in the data format of the frame and will draw a minimum bounding circle around the points in that array.
 
 ## ORFrame
 * `node`: Has an `id` value that corresponds to the idAccessor value of a node, and will draw a circle around that node with the label determined by the `label` value of the annotation object.
