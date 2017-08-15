@@ -1,5 +1,3 @@
-* Custom Settings for ORFrame Summary Types
-
 As with other data visualization types in the various frames, [[XYFrame]] will let you send the following strings to areaType: `"alpha"`, `"contour"`. If you want more control over the area data visualization being rendered, each of these types have additional settings you can adjust based on your use case and which typically expose settings associated with the data transformation method associated with the summary type. To do this, you need to send an object instead of a string, and that object should have a `type` attribute set to the string, so this uses contouring with the default method:
 
 ```html
