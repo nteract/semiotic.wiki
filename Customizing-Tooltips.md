@@ -25,7 +25,7 @@ To turn on simple interactivity for any frame:
  }
 ```
 
-This will overlay on your chart hoverable regions (using voronoi for points or columns for basic hover behavior in ORFrame). For ORFrame, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to true.
+Semiotic automatically creates a voronoi of hoverable regions on your chart. For ORFrame, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to `true`.
 
 ```js
 <!-- Point hovering for XYFrame or NetworkFrame and column hovering for ORFrame  --!>
@@ -39,13 +39,13 @@ This will overlay on your chart hoverable regions (using voronoi for points or c
 />
 ```
 
-As you hover over the chart, you will see a simple HTML tooltip as well as an SVG circle over the point you're hovering. The following CSS will make those tooltips look like a simple bordered white with a triangle pointing to the hovered spot:
+As you hover over the chart, you will see a simple HTML tooltip as well as an SVG circle over the point you're hovering.
 
 By default, tooltips will show minimal information. If you want to adjust the content of a tooltip, use `tooltipContent` to create HTML JSX elements that you want to populate the tooltip:
 
 ```js
 <XYFrame
-   tooltipContent={d => <div><p>Name: {d.name}</p><p>Salary: {d.salary}</p><p>Date: {d.timestamp.toString()}</p></div>}
+   tooltipContent={d => <div className="tooltip-content" ><p>Name: {d.name}</p><p>Salary: {d.salary}</p><p>Date: {d.timestamp.toString()}</p></div>}
 />
 ```
 
