@@ -12,6 +12,8 @@ Each kind of frame has a few built-in supported annotation types and also each f
 * `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object e.g. if all of the data you send depends on a `date` property to determine the x position, the annotation's object should also have a `date` property if you want it scaled with the rest of the data.
 * _function_: Any function you send as a `type` of the annotation will be expected to be one of the d3-annotation types.
 
+TODO: add in eventListener functionality
+
 ## XYFrame
 * `xy`: Has the data values corresponding to the x and y accessors of the frame, and will put a labeled circle with the label determined by the `label` value of the object.
 * `x`: Has a data value corresponding to the x accessor of the frame, and will put a labeled line with the label determined by the `label` value of the object.
