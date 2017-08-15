@@ -1,18 +1,7 @@
-To turn on simple interactivity for any frame, set the `hoverAnnotation` property to `true`. This will overlay on your chart hoverable regions (using voronoi for points or columns for basic hover behavior in ORFrame). For ORFrame, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to true.
+To turn on simple interactivity for any frame:
 
-```js
-<!-- Point hovering for XYFrame or NetworkFrame and column hovering for ORFrame  --!>
-<XYFrame
-   hoverAnnotation={true}
-/>
-
-<!-- Point hovering for ORFrame  --!>
-<ORFrame
-   pieceHoverAnnotation={true}
-/>
-```
-
-As you hover over the chart, you will see a simple HTML tooltip as well as an SVG circle over the point you're hovering. The following CSS will make those tooltips look like a simple bordered white with a triangle pointing to the hovered spot:
+* set the `hoverAnnotation` property to `true`
+* add this CSS to your app CSS:
 
 ```css
  .tooltip-content {
@@ -35,6 +24,22 @@ As you hover over the chart, you will see a simple HTML tooltip as well as an SV
   z-index: 99;
  }
 ```
+
+This will overlay on your chart hoverable regions (using voronoi for points or columns for basic hover behavior in ORFrame). For ORFrame, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to true.
+
+```js
+<!-- Point hovering for XYFrame or NetworkFrame and column hovering for ORFrame  --!>
+<XYFrame
+   hoverAnnotation={true}
+/>
+
+<!-- Point hovering for ORFrame  --!>
+<ORFrame
+   pieceHoverAnnotation={true}
+/>
+```
+
+As you hover over the chart, you will see a simple HTML tooltip as well as an SVG circle over the point you're hovering. The following CSS will make those tooltips look like a simple bordered white with a triangle pointing to the hovered spot:
 
 By default, tooltips will show minimal information. If you want to adjust the content of a tooltip, use `tooltipContent` to create HTML JSX elements that you want to populate the tooltip:
 
