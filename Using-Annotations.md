@@ -40,7 +40,7 @@ const variousAnnotations = [
 ```
 
 ## ORFrame
-<needs to be added>
+TODO
 
 ## NetworkFrame
 * `node`: Has an `id` value that corresponds to the idAccessor value of a node, and will draw a circle around that node with the label determined by the `label` value of the annotation object.
@@ -98,3 +98,6 @@ In contrast this is a custom svg rule for drawing points on all lines at the hov
 ## htmlAnnotationRules { _function_ }
 Returns an HTML element. If you want to place it over the hovered element on the chart, the x and y position corresponds to an `absolute` positioned HTML element with `left` equal to x and `top` equal to y.
 
+TODO: add example using frame-hover-column-hover
+```jsx
+```
