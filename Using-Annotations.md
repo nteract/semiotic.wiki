@@ -47,7 +47,7 @@ TODO
 * `enclose`: Has an `ids` array with strings corresponding to values returned by the idAccessor value of nodes in this graph and will draw a minimum bounding circle around the nodes found with a label specified in the `label` value of the annotation object.
 
 # Custom Annotation Rules
-You can send objects with any `type` value to the annotations array but if they don't correspond to any built-in types, they **won't** display. 
+You can send objects with any `type` value to the `annotations` array but if they don't correspond to any built-in types, they **won't** display. 
 
 You can write custom rules to handle **new** types and the built-in types to override the default behavior.
 
@@ -62,7 +62,12 @@ Because it's hard to tell all the different things you might want to do with an 
 * ORFrame: `d, i, oScale, rScale, oAccessor, rAccessor, orFrameProps, orFrameState`
 
 ## svgAnnotationRules { _function_ }
-Returns an SVG element or if the function returns `null` then default rules will be processed after this function.
+This function is run on every item in the annotation array, in addition to any hover annotations added by the Frame, it should return:  
+* an SVG element in JSX
+* `null` if you want it to process all default types in addition to your custom rules
+* return `false` if you only want to process your custom rules 
+
+TODO: start with a simpler example, you're introducing 'parentLine' and 'coincidentPoints' all in this one example without the context they need. For example parentLine only shows up on the annotations that are hover annotations. Something that isn't clear as a first time reader of the docs.
 
 The example below shows how to create a parent line based on all lines that cross through the hovered point. Notice it checks to see if the annotation has a `parentLine` prop--you can use any test you want, whether it's of the `type` or like this. It returns `null` otherwise so that it doesn't eat other built-in annotations. It also uses the `coincidentPoints` property of a hovered element, which is an array of all points being hovered over, which is useful for charts that have overlapping lines on the same point.
 ```js
@@ -103,7 +108,15 @@ In contrast this is a custom svg rule for drawing points on all lines at the hov
 ```
 
 ## htmlAnnotationRules { _function_ }
-Returns an HTML element. If you want to place it over the hovered element on the chart, the x and y position corresponds to an `absolute` positioned HTML element with `left` equal to x and `top` equal to y.
+
+This function is run on every item in the annotation array, in addition to any hover annotations added by the Frame, it should return:  
+* an HTML element in JSX
+* `null` if you want it to process all default types in addition to your custom rules
+* return `false` if you only want to process your custom rules 
+
+
+TODO: this statement needs more context
+If you want to place it over the hovered element on the chart, the x and y position corresponds to an `absolute` positioned HTML element with `left` equal to x and `top` equal to y.
 
 TODO: add example using frame-hover-column-hover
 ```jsx
