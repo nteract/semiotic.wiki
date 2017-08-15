@@ -40,6 +40,9 @@ const variousAnnotations = [
 ```
 
 ## ORFrame
+<needs to be added>
+
+## NetworkFrame
 * `node`: Has an `id` value that corresponds to the idAccessor value of a node, and will draw a circle around that node with the label determined by the `label` value of the annotation object.
 * `enclose`: Has an `ids` array with strings corresponding to values returned by the idAccessor value of nodes in this graph and will draw a minimum bounding circle around the nodes found with a label specified in the `label` value of the annotation object.
 
