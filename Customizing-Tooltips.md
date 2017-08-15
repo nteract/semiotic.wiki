@@ -39,9 +39,9 @@ Semiotic automatically creates a voronoi of hoverable regions on your chart. For
 />
 ```
 
-As you hover over the chart, you will see a simple HTML tooltip as well as an SVG circle over the point you're hovering.
+As you hover over the chart, you will see an HTML tooltip as well as an SVG circle over the point you're hovering.
 
-By default, tooltips will show minimal information. If you want to adjust the content of a tooltip, use `tooltipContent` to create HTML JSX elements that you want to populate the tooltip:
+By default, tooltips will show minimal information. If you want to adjust the content of a tooltip, use the  `tooltipContent` prop to pass JSX elements for the tooltip:
 
 ```js
 <XYFrame
