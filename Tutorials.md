@@ -2,6 +2,7 @@
 * [[Customizing Tooltips]]
 * [[Using Annotations]]
 * [[General Interactivity]]
+* [[Improving Performance]]
 
 # XYFrame
 * [[Visualizing Time Series Data]]
