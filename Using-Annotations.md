@@ -9,7 +9,7 @@ Each frame can take an array of objects with a `type` and other values passed to
 Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`).  
 
 ## All Frames
-* `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object.
+* `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object e.g. if all of the data you send depends on a `date` property to determine the x position, the annotation's object should also have a `date` property if you want it scaled with the rest of the data.
 * _function_: Any function you send as a `type` of the annotation will be expected to be one of the d3-annotation types.
 
 ## XYFrame
