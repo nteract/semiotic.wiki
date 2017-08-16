@@ -135,6 +135,28 @@ If nodeStyle is specified, determines the style of each rendered node. This can 
 <NetworkFrame nodeStyle={d => ({ stroke: "white", fill: d.color })} ... />
 ```
 
+### nodeClass: {_string_ | _function_}
+If nodeClass is specified, determines the CSS class of each rendered node. This can be a string or a function that takes the node datapoint and returns a string.
+
+```jsx
+// Object option
+<NetworkFrame nodeClass="friend" ... />
+
+// Function option
+<NetworkFrame nodeClass={d => d.friendType} ... />
+```
+
+### nodeRenderMode: {_string_ | _function_}
+If nodeRenderMode is specified, determines the renderMode of the underlying Mark (such as "sketchy").
+
+```jsx
+// Object option
+<NetworkFrame nodeRenderMode="sketchy" ... />
+
+// Function option
+<NetworkFrame nodeRenderMode={d => d.friendshipLevel === "no so great" ? "sketchy" : undefined} ... />
+```
+
 ### nodeLabels: { _boolean_ | _function_ }
 If _nodeLabels_ is set to `true` then each node will have a text label with the id of the node. Will also accept a function that takes the node and returns SVG JSX to be placed in the label position.
 
@@ -210,18 +232,40 @@ If edgeStyle is specified, determines the style of each rendered edge. This can 
 <NetworkFrame edgeStyle={d => ({ stroke: "white", fill: d.source.color })} ... />
 ```
 
-### customEdgeType { _string_ | _object_ | _function_ }
+### edgeClass: {_string_ | _function_}
+If edgeClass is specified, determines the CSS class of each rendered edge. This can be a string or a function that takes the edge datapoint and returns a string.
+
+```jsx
+// Object option
+<NetworkFrame edgeClass="friend" ... />
+
+// Function option
+<NetworkFrame edgeClass={d => d.friendType} ... />
+```
+
+### edgeRenderMode: {_string_ | _function_}
+If edgeRenderMode is specified, determines the renderMode of the underlying Mark (such as "sketchy").
+
+```jsx
+// Object option
+<NetworkFrame edgeRenderMode="sketchy" ... />
+
+// Function option
+<NetworkFrame edgeRenderMode={d => d.friendshipLevel === "no so great" ? "sketchy" : undefined} ... />
+```
+
+### edgeType { _string_ | _object_ | _function_ }
 A string (One of `'none','linearc','ribbon','arrowhead','halfarrow','nail','comet','taffy'`) or an object with `{ type }` equal to one of these strings (with additional options depending on which edge type is selected) or a function that takes an edge datapoint and returns SVG JSX representation of the connection between two edges.
 
 ```html
 <!-- String option -->
-<NetworkFrame customEdgeType="halfarrow" ... />
+<NetworkFrame edgeType="halfarrow" ... />
 
 <!-- Object option -->
-<NetworkFrame customEdgeType={{ type: "taffy", centerWidth: 1 }} ... />
+<NetworkFrame edgeType={{ type: "taffy", centerWidth: 1 }} ... />
 
 <!-- Function option -->
-<NetworkFrame customEdgeType={d => <line 
+<NetworkFrame edgeType={d => <line 
     x1={d.source.x}
     x2={d.target.x}
     y1={d.source.y}
