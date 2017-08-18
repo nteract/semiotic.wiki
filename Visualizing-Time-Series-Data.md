@@ -50,7 +50,7 @@ const data = [
             { sales: 500, timestamp: Date(2017, 7, 7) } 
            ] 
     },
-    ...etc..
+    //...etc..
 ]
 ```
 
@@ -61,10 +61,10 @@ import { scaleTime } from 'd3-scale'
 
 <XYFrame
    lines={data}
-   xAccessor={"timestamp"}
-   yAccessor={"sales"}
+   xAccessor="timestamp"
+   yAccessor="sales"
    xScaleType={scaleTime()}
-   lineDataAccessor={"data"}
+   lineDataAccessor="data"
    lineStyle={d => ({ stroke: d.color, fill: d.color })}
 />
 ```
