@@ -26,9 +26,9 @@ If you pass this data to `<XYFrame>`'s `lines` property and set the accessors to
 ```js
 <XYFrame
    lines={data}
-   xAccessor={"daysSinceRelease"}
-   yAccessor={"sales"}
-   lineDataAccessor={"data"}
+   xAccessor="daysSinceRelease"
+   yAccessor="sales"
+   lineDataAccessor="data"
    lineStyle={d => ({ stroke: d.color, fill: d.color })}
 />
 ```
