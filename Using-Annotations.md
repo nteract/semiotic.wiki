@@ -24,7 +24,7 @@ TODO: add in eventListener functionality
 * `enclose`: Has a `coordinates` array with objects in the data format of the frame and will draw a minimum bounding circle around the points in that array.
 
 Example:
-```js
+```jsx
 import { annotationCalloutElbow } from 'd3-svg-annotation'
 
 const variousAnnotations = [
@@ -72,7 +72,7 @@ This function is run on every item in the annotation array, in addition to any h
 TODO: start with a simpler example, you're introducing 'parentLine' and 'coincidentPoints' all in this one example without the context they need. For example parentLine only shows up on the annotations that are hover annotations. Something that isn't clear as a first time reader of the docs.
 
 The example below shows how to create a parent line based on all lines that cross through the hovered point. Notice it checks to see if the annotation has a `parentLine` prop--you can use any test you want, whether it's of the `type` or like this. It returns `null` otherwise so that it doesn't eat other built-in annotations. It also uses the `coincidentPoints` property of a hovered element, which is an array of all points being hovered over, which is useful for charts that have overlapping lines on the same point.
-```js
+```jsx
 import { line } from 'd3-shape'
 <XYFrame
   svgAnnotationRules ={({ d, xScale, yScale }) => {
@@ -92,7 +92,7 @@ import { line } from 'd3-shape'
 
 In contrast this is a custom svg rule for drawing points on all lines at the hovered x position. The `_xyfX` value is the calculated XYFrame x value of the point (but not the scaled value, it still needs to be passed to a scale to get the pixel position). Again, it returns `null` otherwise so it doesn't eat other annotations that don't match. The lines array is a projected array of lines data, which makes it easy to get the datapoints that correspond to the x position of the hovered datapoint. It returns an array of `<circle>` elements.
 
-```js
+```jsx
 <XYFrame
   svgAnnotationRules ={({ d, lines, xScale, yScale }) => {
     if (d && d._xyfX) {
