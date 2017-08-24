@@ -1,5 +1,5 @@
 # Semiotic
-Semiotic is a charting framework for React that allows you to quickly deploy common charts with annotations and interactivity.
+Semiotic is a charting framework for React that allows you to quickly design, iterate on, and deploy charts with annotations and interactivity.
 
 ## Interactive Documentation
 ## [[Tutorials|tutorials]]
