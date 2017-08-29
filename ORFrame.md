@@ -25,6 +25,7 @@ import { ORFrame } from 'semiotic'
     - [invertR: bool](#invertr-bool)
     - [data:  {[ { column: "a", value: 5 }, { column: "b", value: 3 } ...]}](#data-column-a-value-5-column-b-value-3)
     - [oPadding: { _number_ }](#opadding-_number_)
+    - [dynamicColumnWidth: { _string_ | _func}](#dynamicColumnWidth-_string_-_func_)
   - [Piece Rendering](#piece-rendering)
     - [type { _string_ | _object_ | _func_ }](#type-_string_-_object_-_func_)
     - [style: { _object_ | _function_ }](#style-_object_-_function_)
@@ -151,6 +152,17 @@ An array of objects or numerical values used to render both summary and piece vi
 
 ### oPadding: { _number_ }
 The distance in pixels between each column.
+
+### dynamicColumnWidth: {_string_ | _func_ }
+If _dynamicColumnWidth_ is specified, sets the column width of the frame based on the data. If a string, then columnWidth is proportionate to the total value of the string property for each column, for instance used in the Marimekko Chart example where bar width is based on the total value for that bar. If set to a function, the function is passed an array of pieces in that column which you can measure in any way you want, for instance in the Joy Plot example this is used to calculate the max value of a column and sets the column width proportional to that value.
+
+```html
+<!-- String option -->
+<ORFrame dynamicColumnWidth={"value"} ... />
+
+<!-- Function option -->
+<ORFrame dynamicColumnWidth={pieces => max(pieces.map(p => p.value))} ... />
+```
 
 ## Piece Rendering
 
