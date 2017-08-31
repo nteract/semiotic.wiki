@@ -2,6 +2,27 @@
 Semiotic is a charting framework for React that allows you to quickly design, iterate on, and deploy charts with annotations and interactivity.
 
 ## Interactive Documentation
+## [[API Reference|api-reference]]
+### Frames
+* [[XYFrame|xyframe]]
+* [[ResponsiveXYFrame|responsivexyframe]]
+* [[ORFrame|orframe]]
+* [[ResponsiveORFrame|responsiveorframe]]
+* [[NetworkFrame|networkframe]]
+* [[ResponsiveNetworkFrame|responsivenetworkframe]]
+* [[MinimapXYFrame|minimapxyframe]]
+
+### Marks
+* [[Mark|mark]]
+* [[MarkContext|markcontext]]
+* [[DividedLine|dividedline]]
+
+### Miscellaneous
+* [[Axis|axis]]
+* [[Legend|legend]]
+* [[Brush|brush]]
+* [[Minimap|minimap]]
+
 ## [[Tutorials|tutorials]]
 ### General
 * [[Customizing Tooltips]]
@@ -23,23 +44,3 @@ Semiotic is a charting framework for React that allows you to quickly design, it
 ### NetworkFrame
 * [[networkType Advanced Settings]]
 
-## [[API Reference|api-reference]]
-### Frames
-* [[XYFrame|xyframe]]
-* [[ResponsiveXYFrame|responsivexyframe]]
-* [[ORFrame|orframe]]
-* [[ResponsiveORFrame|responsiveorframe]]
-* [[NetworkFrame|networkframe]]
-* [[ResponsiveNetworkFrame|responsivenetworkframe]]
-* [[MinimapXYFrame|minimapxyframe]]
-
-### Marks
-* [[Mark|mark]]
-* [[MarkContext|markcontext]]
-* [[DividedLine|dividedline]]
-
-### Miscellaneous
-* [[Axis|axis]]
-* [[Legend|legend]]
-* [[Brush|brush]]
-* [[Minimap|minimap]]
