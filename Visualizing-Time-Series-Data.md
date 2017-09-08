@@ -25,6 +25,7 @@ If you pass this data to `<XYFrame>`'s `lines` property and set the accessors to
 
 ```js
 <XYFrame
+   size={[500,500]}
    lines={data}
    xAccessor="daysSinceRelease"
    yAccessor="sales"
@@ -60,6 +61,7 @@ If that's the case, update the `xScaleType` of the XYFrame to a scale built for 
 import { scaleTime } from 'd3-scale'
 
 <XYFrame
+   size={[500,500]}
    lines={data}
    xAccessor="timestamp"
    yAccessor="sales"
