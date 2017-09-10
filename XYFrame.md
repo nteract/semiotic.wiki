@@ -50,7 +50,7 @@ import { XYFrame } from 'semiotic'
     - [canvasAreas: { _boolean_ | _function_ }](#canvasareas--boolean--function-)
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: { _function_ }](#tooltipcontent--function-)
-    - [axes: { _[]_ }](#axes---)
+    - [axes: { _[]_ }](#axes-array)
     - [annotations: { _[]_ }](#annotations---)
     - [svgAnnotationRules: { _function_ }](#svgannotationrules--function-)
     - [htmlAnnotationRules: { _function_ }](#htmlannotationrules--function-)
