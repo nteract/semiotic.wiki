@@ -262,7 +262,7 @@ function MyLineChart() {
   return <XYFrame 
            xAccessor={ d => d[0] } 
            yAccessor={ d => d[1] }
-           points={ lines } />;
+           lines={ lines } />;
 }
 ``` 
 
