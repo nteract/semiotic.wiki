@@ -32,3 +32,8 @@ As with other data visualization types in the various frames, [[NetworkFrame]] w
 * `fontSize`: The base font-size of the words. Defaults to `18`.
 * `fontWeight`: The font-weight of the words. Defaults to `300`.
 * `rotate`: A function that takes a node and returns a boolean that determines whether or not the word is shown vertically (rotated 90 degrees). By default all words are shown horizontally.
+
+### Sankey
+* `orient`: One of `["center", "left", "right", "justify"]` determining the base sankey layout. Defaults to `"center"`
+* `nodePadding`: Pixel padding between nodes. Defaults to `8`.
+* `nodeWidth`: Pixel width of nodes. Defaults to `24`.
