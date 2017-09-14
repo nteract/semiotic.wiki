@@ -37,7 +37,7 @@ import { ORFrame } from 'semiotic'
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: { _function_ }](#tooltipcontent-_function_)
     - [axis: { _object_ }](#axis-_object_)
-    - [legend: { _object_ }](#legend-_object_)
+    - [legend: { _object_ }](#legend--object-)
     - [oLabel: { _bool_ | _function_ }](#olabel-_bool_-_function_)
     - [annotations: { _array_ }](#annotations-_array_)
     - [svgAnnotationRules: { _function_ }](#svgannotationrules-_function_)
