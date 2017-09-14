@@ -33,6 +33,7 @@ Semiotic is a charting framework for React that allows you to quickly design, it
 ### XYFrame
 * [[Visualizing Time Series Data]]
 * [[areaType Advanced Settings]]
+* [[lineType Advanced Settings]]
 * [[How to Use Minimap]]
 
 ### ORFrame
