@@ -37,6 +37,7 @@ import { NetworkFrame } from 'semiotic'
     - [axis: { _object_ }](#axis-_object_)
     - [oLabel: { _bool_ | _function_ }](#olabel-_bool_-_function_)
     - [annotations: { _array_ }](#annotations-_array_)
+    - [legend: { _object_ }](#legend--object-)
     - [svgAnnotationRules: { _function_ }](#svgannotationrules-_function_)
     - [htmlAnnotationRules: { _function_ }](#htmlannotationrules-_function_)
     - [annotationSettings: { _object_ }](#annotationsettings-_object_)
@@ -284,6 +285,24 @@ An array of objects to be processed using the frame's built-in annotation rules 
 * `node`: An object with an `id` value that corresponds to the ID value of a single node.
 * `d3-annotation` or a D3-Annotation annotation class function: An object with an `id` that corresponds to a single node, along with traditional D3-Annotation object settings, which will then be modified to have the XY position of the referenced node.
 * `enclose`: An object with an array of `ids` that corresponds to nodes that will be circled using the D3-Annotation CalloutCircle method.
+
+### legend: { _object_ }
+An object that defines the legend to be displayed on the frame. It uses the format seen in [<Legend>](legend)
+
+```jsx
+<NetworkFrame legend={{
+        legendGroups: [
+          {
+            styleFn: d => ({ fill: d.color, stroke: "black" }),
+            items: [
+              { label: "Area 1", color: "red" },
+              { label: "Area 2", color: "blue" }
+            ]
+          }
+        ]
+      }} ... />
+
+```
 
 ### svgAnnotationRules: { _function_ }
 A function that takes an annotation object and returns a JSX SVG  element. The function is sent `{ d, i, networkFrameProps, networkFrameState, nodes, edges }`
