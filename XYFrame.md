@@ -51,6 +51,7 @@ import { XYFrame } from 'semiotic'
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: { _function_ }](#tooltipcontent-function)
     - [axes: { _[]_ }](#axes-array)
+    - [legend: { _object_ }](#legend--object-)
     - [annotations: { _[]_ }](#annotations-array)
     - [svgAnnotationRules: { _function_ }](#svgannotationrules-function)
     - [htmlAnnotationRules: { _function_ }](#htmlannotationrules-function)
@@ -420,6 +421,23 @@ An array of objects that defines axes. These objects roughly correspond to the o
 
 ### legend: bool or object
 A boolean or object determining whether to turn on a legend. Currently only works with line data. If set to `true`, will place a legend on the upper right corner of the chart area. Legends are 100px wide, so you can account for this in your right-hand margin. Can also take an object with `{ position }` that can be set to `"right"` to get the default behavior or `"left"` to place it on the top left corner or an array of exact XY position for the legend. The legend will automatically have items for each line, labeled with the string value that corresponds to the lineIDAccessor of the line.
+
+```jsx
+<!-- boolean option -->
+<ORFrame legend={true} />
+<!-- object option -->
+<ORFrame legend={{
+        legendGroups: [
+          {
+            styleFn: d => ({ fill: d.color, stroke: "black" }),
+            items: [
+              { label: "Area 1", color: "red" },
+              { label: "Area 2", color: "blue" }
+            ]
+          }
+        ]
+      }} ... />
+```
 
 ### annotations: array
 An array of objects to be processed using the frame's built-in annotation rules or the custom defined rules.
