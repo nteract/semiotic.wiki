@@ -424,9 +424,9 @@ A boolean or object determining whether to turn on a legend. Currently only work
 
 ```jsx
 <!-- boolean option -->
-<ORFrame legend={true} />
+<XYFrame legend={true} />
 <!-- object option -->
-<ORFrame legend={{
+<XYFrame legend={{
         legendGroups: [
           {
             styleFn: d => ({ fill: d.color, stroke: "black" }),
