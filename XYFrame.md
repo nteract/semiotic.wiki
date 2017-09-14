@@ -51,7 +51,7 @@ import { XYFrame } from 'semiotic'
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: { _function_ }](#tooltipcontent-function)
     - [axes: { _[]_ }](#axes-array)
-    - [legend: { _object_ }](#legend-bool-or-object)
+    - [legend: { _boolean_ || _object_ }](#legend-bool-or-object)
     - [annotations: { _[]_ }](#annotations-array)
     - [svgAnnotationRules: { _function_ }](#svgannotationrules-function)
     - [htmlAnnotationRules: { _function_ }](#htmlannotationrules-function)
