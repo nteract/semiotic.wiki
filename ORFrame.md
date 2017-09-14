@@ -37,6 +37,7 @@ import { ORFrame } from 'semiotic'
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: { _function_ }](#tooltipcontent-_function_)
     - [axis: { _object_ }](#axis-_object_)
+    - [legend: { _object_ }](#legend-_object_)
     - [oLabel: { _bool_ | _function_ }](#olabel-_bool_-_function_)
     - [annotations: { _array_ }](#annotations-_array_)
     - [svgAnnotationRules: { _function_ }](#svgannotationrules-_function_)
@@ -197,6 +198,24 @@ A function returning JSX HTML to display in the tooltip (only active if `hoverAn
 
 ### axis: { _object_ }
 An object that define the range axis. These objects roughly correspond to the options in `d3-axis`, with extended options such as `label`. Use oLabel to set labels for the columns.
+
+### legend: { _object_ }
+An object that defines the legend to be displayed on the frame. It uses the format seen in [<Legend>](legend)
+
+```jsx
+<ORFrame legend={{
+        legendGroups: [
+          {
+            styleFn: d => ({ fill: d.color, stroke: "black" }),
+            items: [
+              { label: "Area 1", color: "red" },
+              { label: "Area 2", color: "blue" }
+            ]
+          }
+        ]
+      }} ... />
+
+```
 
 ### oLabel: { _bool_ | _function_ }
 Whether to show a labels for each column (simple boolean `true`) or a function that takes the string value associated with the column (from your oAccessor) and returns JSX centered on the basic title location.
