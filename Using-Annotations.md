@@ -30,9 +30,9 @@ import { annotationCalloutElbow } from 'd3-svg-annotation'
 const variousAnnotations = [
     { type: 'd3-annotation', x: 4, y: 300, dx: -30, dy: 0, note: { title: 'Note at 4,300' }, subject: { text: 'A', radius: 12 } },
     { type: annotationCalloutElbow, x: 7, id: 'linedata-1', dx: 30, dy: -50, note: { title: 'linedata-1 at 7' }, subject: { text: 'C', radius: 12 } },
-    { type: 'xy' x: 2, y: 2, label: 'Simply XY Annotation' },
-    { type: 'x' x: 2, label: 'Simply X Threshold' },
-    { type: 'y' y: 2, label: 'Simply Y Threshold' },
+    { type: 'xy', x: 2, y: 2, label: 'Simply XY Annotation' },
+    { type: 'x', x: 2, label: 'Simply X Threshold' },
+    { type: 'y', y: 2, label: 'Simply Y Threshold' },
     { type: 'enclose', coordinates: [ {x: 3, y: 4}, {x: 5, y: 3} ], label: 'An enclosure' }
 ]
 
