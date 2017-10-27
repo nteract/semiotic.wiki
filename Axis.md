@@ -106,7 +106,7 @@ The space in pixels between the start of the tick line and the tick value.
 
 ### scale: { _d3-scale_ }
 
-The rotation of the tick values (the text representing the value of the tick line).
+The scale from which to generate the axis. The scale has to be a d3-scale like object.
 
 ```html
 <Axis scale={scaleLinear().domain([0,1]).range([0,500])} ... />
