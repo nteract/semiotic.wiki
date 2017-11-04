@@ -6,11 +6,11 @@ Annotations provide enormous value to charts and they're less of a challenge now
 # Built-in SVG Annotation Processing
 Each frame can take an array of objects with a `type` and other values passed to `annotations`. 
 
-Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `d3-annotation` type or a function passed as a type, which is assumed to be a particular type of d3-annotation (such as `annotationCallout` or `annotationBadge`).  
+Each kind of frame has a few built-in supported annotation types and also each frame will process a generic `react-annotation` type or a function passed as a type, which is assumed to be a particular type of react-annotation (such as `AnnotationCallout` or `AnnotationBadge`).  
 
 ## All Frames
-* `d3-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the d3-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object e.g. if all of the data you send depends on a `date` property to determine the x position, the annotation's object should also have a `date` property if you want it scaled with the rest of the data.
-* _function_: Any function you send as a `type` of the annotation will be expected to be one of the d3-annotation types.
+* `react-annotation`: Expects a data object that matches the structure of the data you've sent to the frame that is also structured according to the react-annotation spec. The x and y values will be overwritten with x & y values for the data values of the object e.g. if all of the data you send depends on a `date` property to determine the x position, the annotation's object should also have a `date` property if you want it scaled with the rest of the data.
+* _function_: Any function you send as a `type` of the annotation will be expected to be one of the react-annotation types.
 
 TODO: add in eventListener functionality
 
@@ -25,11 +25,11 @@ TODO: add in eventListener functionality
 
 Example:
 ```jsx
-import { annotationCalloutElbow } from 'd3-svg-annotation'
+import { AnnotationCalloutElbow } from 'react-annotation'
 
 const variousAnnotations = [
-    { type: 'd3-annotation', x: 4, y: 300, dx: -30, dy: 0, note: { title: 'Note at 4,300' }, subject: { text: 'A', radius: 12 } },
-    { type: annotationCalloutElbow, x: 7, id: 'linedata-1', dx: 30, dy: -50, note: { title: 'linedata-1 at 7' }, subject: { text: 'C', radius: 12 } },
+    { type: 'react-annotation', x: 4, y: 300, dx: -30, dy: 0, note: { title: 'Note at 4,300' }, subject: { text: 'A', radius: 12 } },
+    { type: AnnotationCalloutElbow, x: 7, id: 'linedata-1', dx: 30, dy: -50, note: { title: 'linedata-1 at 7' }, subject: { text: 'C', radius: 12 } },
     { type: 'xy', x: 2, y: 2, label: 'Simply XY Annotation' },
     { type: 'x', x: 2, label: 'Simply X Threshold' },
     { type: 'y', y: 2, label: 'Simply Y Threshold' },
