@@ -16,6 +16,7 @@ import { ORFrame } from 'semiotic'
     - [size: {[_width_, _height_]}](#size-_width_-_height_)
     - [rAccessor: {_string_ | _function_}](#raccessor-_string_-_function_)
     - [oAccessor: {_string_ | _function_}](#oaccessor-_string_-_function_)
+    - [sortO: {_function_}](#sorto-_function_)
     - [projection: {_string_}](#projection-_string_)
     - [title: {_string_ | _JSX_}](#title-_string_-_jsx_)
     - [margin: {_number_ | _object_}](#margin-_number_-_object_)
@@ -94,6 +95,15 @@ If _oAccessor_ is specified, determines how _ordinal_ values are accessed from t
 <!-- e.g. data=[[1, "art"], [2, "science"], ... ] -->
 <ORFrame oAccessor={d => d[1]} ... />
 ```
+
+### sortO: {_function_}
+If _sortO_ is specified, sets the sorting function of the columns. By default, the columns are sorted based on data order (the first item of a particular ordinal value will be the first column). The function sent to _sortO_ is a simple array sorting function that takes the string name of ordinal values.
+
+```html
+//sorts by alphabetical order
+<ORFrame sortO={(a,b) => a < b} ... />
+```
+
 ### projection: {_string_}
 If _projection_ is specified, sets the orientation of the chart. The three possible options are "horizontal", "vertical" or "radial". Defaults to "vertical".
 
