@@ -47,7 +47,7 @@ import { ORFrame } from 'semiotic'
     - [foregroundGraphics: { _array_ | _JSX_ }](#foregroundgraphics-_array_-_jsx_)
   - [Interaction](#interaction)
     - [hoverAnnotation: { _bool_ }](#hoverannotation-_bool_)
-    - [pieceHoverAnnotation: { _bool_ }](#piecehoverannotation-_bool_)
+    - [pieceHoverAnnotation: {  _bool_ | _object_  }](#piecehoverannotation-_bool_-_object_)
     - [customHoverBehavior: { _function_ }](#customhoverbehavior-_function_)
     - [customClickBehavior: { _function_ }](#customclickbehavior-_function_)
     - [customDoubleclickBehavior: { _function_ }](#customdoubleclickbehavior-_function_)
