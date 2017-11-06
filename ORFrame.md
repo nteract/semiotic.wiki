@@ -252,7 +252,7 @@ A JSX or array of JSX to display in front of the chart.
 ### hoverAnnotation: { _bool_ }
 Turn on automatic tooltips for each column with a column overlay to improve interaction. Content of the tooltips defaults to the o and r value and can be customized with `tooltipContent`. Tooltip is shown at the max or sum value of the column.
 
-### pieceHoverAnnotation: { _bool_ or _object_ }
+### pieceHoverAnnotation: { _bool_ | _object_ }
 Turn on automatic tooltips for individual pieces with a voronoi overlay to improve interaction. Content of the tooltips defaults to the o and r value and can be customized with `tooltipContent`. If you are displaying both pieces and summaries, you can send an object with { pieces: true } to force the overlay to generate based on pieces, otherwise it will default to generating the overlay based on summaries.
 
 ### customHoverBehavior: { _function_ }
