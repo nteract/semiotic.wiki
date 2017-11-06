@@ -1,4 +1,4 @@
-Annotations provide enormous value to charts and they're less of a challenge now that solutions like [d3-annotation](http://d3-annotation.susielu.com/) are available. All frames have some shared annotation handling capabilities that let you deploy annotations easily and dynamically and even do some rudimentary label adjustment in crowded charts.
+Annotations provide enormous value to charts and they're less of a challenge now that solutions like [react-annotation](http://react-annotation.susielu.com/) are available. All frames have some shared annotation handling capabilities that let you deploy annotations easily and dynamically and even do some rudimentary label adjustment in crowded charts.
 
 # Further Reading
 [Making Annotations First-Class Citizens in Data Visualization](https://medium.com/@Elijah_Meeks/making-annotations-first-class-citizens-in-data-visualization-21db6383d3fe)
