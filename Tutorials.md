@@ -1,3 +1,6 @@
+# External
+* [Shared Tooltips in XYFrame](https://medium.com/@matt_herman/shared-tooltips-in-semiotic-cd8fdf140d5a)
+
 # General
 * [[Customizing Tooltips]]
 * [[Using Annotations]]
