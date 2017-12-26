@@ -17,7 +17,7 @@ import { NetworkFrame } from 'semiotic'
 # &lt;API Reference>
   - [General Properties](#general-properties)
     - [size: {[_width_, _height_]}](#size--width---height)
-    - [networkType: {_string_ | _object_ | _function_ }](#networktype-_string---object---function)
+    - [networkType: {_string_ | _object_ | _function_ }](#networktype-string---object---function-)
     - [title: {_string_ | _JSX_}](#title--string---jsx)
     - [margin: {_number_ | _object_}](#margin--number---object)
     - [zoomToFit: { _boolean_ }](#zoomtofit--boolean-)
