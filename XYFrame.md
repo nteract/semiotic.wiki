@@ -257,7 +257,7 @@ If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com
 An _array_ of arrays or objects representing individual points along a line. If you want to show points along the line, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
 ```js
-var lines = [[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]];
+var lines = [[[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]]];
 
 function MyLineChart() {
   return <XYFrame 
