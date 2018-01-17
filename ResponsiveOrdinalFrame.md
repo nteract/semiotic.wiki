@@ -1,4 +1,4 @@
-`<ResponsiveORFrame />` is a wrapper around ORFrame that makes its height and/or width responsive to changes in the size of its container. It has all the attributes of ORFrame along with the following:
+`<ResponsiveOrdinalFrame />` is a wrapper around OrdinalFrame that makes its height and/or width responsive to changes in the size of its container. It has all the attributes of OrdinalFrame along with the following:
 
 ## Responsive Attributes
 
