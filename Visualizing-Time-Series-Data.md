@@ -42,13 +42,13 @@ Now let's suppose instead of an integer value like `daysSinceRelease` instead th
 const data = [
     { id: 'linedata-1', color: '#00a2ce', 
        data: [ 
-            { sales: 500, timestamp: Date(2017, 7, 1) }, 
-            { sales: 700, timestamp: Date(2017, 7, 2) }, 
-            { sales: 0, timestamp: Date(2017, 7, 3) }, 
-            { sales: 0, timestamp: Date(2017, 7, 4) }, 
-            { sales: 200, timestamp: Date(2017, 7, 5) }, 
-            { sales: 300, timestamp: Date(2017, 7, 6) }, 
-            { sales: 500, timestamp: Date(2017, 7, 7) } 
+            { sales: 500, timestamp: new Date(2017, 7, 1) }, 
+            { sales: 700, timestamp: new Date(2017, 7, 2) }, 
+            { sales: 0, timestamp: new Date(2017, 7, 3) }, 
+            { sales: 0, timestamp: new Date(2017, 7, 4) }, 
+            { sales: 200, timestamp: new Date(2017, 7, 5) }, 
+            { sales: 300, timestamp: new Date(2017, 7, 6) }, 
+            { sales: 500, timestamp: new Date(2017, 7, 7) } 
            ] 
     },
     //...etc..
