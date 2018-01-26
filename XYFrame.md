@@ -279,7 +279,7 @@ If _lineDataAccessor_ is specified, determines how line _coordinates_ are access
 ```
 
 ### lineType: { _string_ | _object_ }
-If _lineType_ is specified, renders one of the supported [line types](). The attribute accepts a _string_ corresponding to one of the supported line types or an _object_ with a `type` key and _string_ value corresponding to one of the supported line types. An optional `options` key on the _object_ that determines how the lines are generated is also supported.
+If _lineType_ is specified, renders one of the supported [line types](https://github.com/emeeks/semiotic/wiki/lineType-Advanced-Settings). The attribute accepts a _string_ corresponding to one of the supported line types or an _object_ with a `type` key and _string_ value corresponding to one of the supported line types. An optional `options` key on the _object_ that determines how the lines are generated is also supported.
 
 ```html
 <!-- String option -->
