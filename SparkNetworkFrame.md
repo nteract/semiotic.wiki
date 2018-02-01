@@ -3,9 +3,9 @@
 Some of the built-in defaults of the frame are different from the usual OrdinalFrame:
 * `networkType` has the following default settings:
 ```
-      edgeStrength: 2,
-      edgeDistance: 5,
-      nodePadding: 1,
-      nodeWidth: 5,
-      groupWidth: 4,
+      edgeStrength: 2
+      edgeDistance: 5
+      nodePadding: 1
+      nodeWidth: 5
+      groupWidth: 4
 ```
