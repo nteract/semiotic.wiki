@@ -6,14 +6,15 @@ Semiotic is a charting framework for React that allows you to quickly design, it
 ### Frames
 * [[XYFrame|xyframe]]
 * [[ResponsiveXYFrame|responsivexyframe]]
+* [[SparkXYFrame]]
 * [[OrdinalFrame|ordinalframe]]
 * [[ResponsiveOrdinalFrame|responsiveordinalframe]]
+* [[SparkOrdinalFrame]]
 * [[NetworkFrame|networkframe]]
 * [[ResponsiveNetworkFrame|responsivenetworkframe]]
+* [[SparkNetworkFrame]]
 * [[MinimapXYFrame|minimapxyframe]]
 * [[ResponsiveMinimapXYFrame]]
-* [[SmartFrame]]
-* [[ResponsiveSmartFrame]]
 
 ### Marks
 * [[Mark|mark]]
