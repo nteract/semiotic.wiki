@@ -1,8 +1,8 @@
 ## Frames
 * [[XYFrame|xyframe]]
 * [[ResponsiveXYFrame|responsivexyframe]]
-* [[ORFrame|orframe]]
-* [[ResponsiveORFrame|responsiveorframe]]
+* [[OrdinalFrame|OrdinalFrame]]
+* [[ResponsiveOrdinalFrame|responsiveorframe]]
 * [[NetworkFrame|networkframe]]
 * [[ResponsiveNetworkFrame|responsivenetworkframe]]
 * [[MinimapXYFrame|minimapxyframe]]
