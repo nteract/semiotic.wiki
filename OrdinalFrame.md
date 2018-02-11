@@ -35,6 +35,7 @@ import { OrdinalFrame } from 'semiotic'
     - [summaryType { _string_ | _object_ | _func_ }](#summarytype-_string---object---func-)
     - [summaryStyle: { _object_ | _function_ }](#summarystyle--object---function-)
     - [summaryClass: { _string_ | _function_ }](#summaryclass--string---function-)
+    - [summaryPosition: { _function_ }](#summaryposition--function-)
   - [Annotation and Decoration](#annotation-and-decoration)
     - [tooltipContent: { _function_ }](#tooltipcontent--function-)
     - [axis: { _object_ }](#axis--object-)
@@ -200,6 +201,9 @@ A React style object or a function taking a single datapoint and returning a Rea
 
 ### summaryClass: { _string_ | _function_ }
 A string or function that takes a piece and returns a string that is assigned to that piece's class.
+
+### summaryPosition: { _function_ }
+A function that takes a the `middle` of a `summary`, the `key`, and the index of the summary and returns a value that will be applied across the axis of the projection with `translate` (x for vertical projections, y for horizontal projections).
 
 ## Annotation and Decoration
 
