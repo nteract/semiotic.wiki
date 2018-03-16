@@ -71,7 +71,7 @@ Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_
 <OrdinalFrame size={[500,500]} ... />
 ```
 
-### rAccessor: {_string_ | _function_}
+### rAccessor: { _string_ | _function_ }
 If _rAccessor_ is specified, determines how _range_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _range_ value(s). A function can also be used to access the _range_ value(s).
 
 ```jsx
@@ -84,7 +84,7 @@ e.g. data=[[1, "art"], [2, "science"], ... ]*/
 <OrdinalFrame rAccessor={d => d[0]} ... />
 ```
 
-### oAccessor: {_string_ | _function_}
+### oAccessor: { _string_ | _function_ }
 If _oAccessor_ is specified, determines how _ordinal_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _ordinal_ value(s). A function can also be used to access the _ordinal_ value(s).
 
 ```jsx
@@ -97,7 +97,7 @@ e.g. data=[[1, "art"], [2, "science"], ... ]*/
 <OrdinalFrame oAccessor={d => d[1]} ... />
 ```
 
-### sortO: {_function_}
+### sortO: { _function_ }
 If _sortO_ is specified, sets the sorting function of the columns. By default, the columns are sorted based on data order (the first item of a particular ordinal value will be the first column). The function sent to _sortO_ is a simple array sorting function that takes the string name of ordinal values.
 
 ```jsx
@@ -105,13 +105,13 @@ If _sortO_ is specified, sets the sorting function of the columns. By default, t
 <OrdinalFrame sortO={(a,b) => a < b} ... />
 ```
 
-### projection: {_string_}
+### projection: { _string_ }
 If _projection_ is specified, sets the orientation of the chart. The three possible options are "horizontal", "vertical" or "radial". Defaults to "vertical".
 
 ```jsx
 <OrdinalFrame projection={"horizontal"} ... />
 ```
-### title: {_string_ | _JSX_}
+### title: { _string_ | _JSX_ }
 If _title_ is specified, sets the text for the chart title, which appears centered at the top of the chart. The title can be either a string or JSX object.
 
 ```jsx
@@ -123,7 +123,7 @@ If _title_ is specified, sets the text for the chart title, which appears center
 
 ```
 
-### margin: {_number_ | _object_}
+### margin: { _number_ | _object_ }
 If _margin_ is specified, sets the margin(s) on the frame. The margin can be set to one number, which is applied equally to all sides, or as an object. So it's more like CSS _padding_.
 
 ```jsx
@@ -133,20 +133,21 @@ If _margin_ is specified, sets the margin(s) on the frame. The margin can be set
 /*Object option*/
 <OrdinalFrame margin={{ top: 5, bottom: 10, left: 15, right: 20 }} ... />
 ```
-### rScaleType: {_d3-scale_}
+
+### rScaleType: { _d3-scale_ }
 Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the range. Defaults to [scaleLinear()](https://github.com/d3/d3-scale#scaleLinear).
 
 ```jsx
 <OrdinalFrame rScaleType={d3.scaleTime()} ... />
 ```
 
-### oScaleType: {_d3-scale_}
+### oScaleType: { _d3-scale_ }
 Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the ordinal values. Changing this can have strange effects.
 
 ```jsx
 <OrdinalFrame oScaleType={d3.scaleThreshold()} ... />
 ```
-### rExtent: {[_min_, _max_] | _object_}
+### rExtent: { [_min_, _max_] | _object_ }
 If _rExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _range_. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent. If you send an object you can register a function to fire when the extent is recalculated that returns the calculated extent.
 
 ```jsx
@@ -186,7 +187,7 @@ The distance in pixels between each column.
 />
 ```
 
-### dynamicColumnWidth: {_string_ | _func_ }
+### dynamicColumnWidth: { _string_ | _func_ }
 If _dynamicColumnWidth_ is specified, sets the column width of the frame based on the data. If a string, then columnWidth is proportionate to the total value of the string property for each column, for instance used in the Marimekko Chart example where bar width is based on the total value for that bar. If set to a function, the function is passed an array of pieces in that column which you can measure in any way you want, for instance in the Joy Plot example this is used to calculate the max value of a column and sets the column width proportional to that value.
 
 ```jsx
@@ -208,7 +209,7 @@ If _pixelColumnWidth_ is specified, the row (in the case of horizontal) or colum
 "Piece" refers to the individual components of data visualization forms like bar charts and swarm plots. A "piece" of a bar chart is a segment in a stacked bar chart or the entire bar of a simple bar chart, or one of the circles in a swarm plot.
 
 ### type { _string_ | _object_ | _func_ }
-A string ("bar", "clusterbar", "swarm", "point", "none") or object with `type` equal to one of those strings to use method-specific options such as { type: "swarm", r: 8 }`, or a function that takes data and the OrdinalFrame calculated settings and creates JSX elements. See the Waterfall Chart in the interactive examples to see how to use custom type functions.
+A string (`"bar"`, `"timeline"`, `"clusterbar"`, `"swarm"`, `"point"`, `"none"`) or object with `type` equal to one of those strings to use method-specific options such as `{ type: "swarm", r: 8 }`, or a function that takes data and the OrdinalFrame calculated settings and creates JSX elements. See the Waterfall Chart in the interactive examples to see how to use custom type functions.
 ```jsx
 // basic
 <OrdinalFrame type="bar" ... />
@@ -244,13 +245,37 @@ A string or function that takes a piece and returns a string that is assigned to
 "Summary" refers to a complex visual element that summarizes all of the datapoints that fall within a particular column. These can be single shapes, like a violin plot, or multiple pieces, like a histogram or heat map.
 
 ### summaryType { _string_ | _object_ | _func_ }
-A string ("heatmap", "boxplot", "histogram", "joy", "contour", "violin") or object with `type` equal to one of those strings (with further method-specific settings such as `{ type: "contour", bandwidth: 15 }` or `{ type: "joy", amplitude: 30 }`, or a function that takes data and the OrdinalFrame calculated settings and creates JSX elements.
+A string (`"heatmap"`, `"boxplot"`, `"histogram"`, `"joy"`, `"contour"`, `"violin"`) or object with `type` equal to one of those strings (with further method-specific settings such as `{ type: "contour", bandwidth: 15 }` or `{ type: "joy", amplitude: 30 }`, or a function that takes data and the OrdinalFrame calculated settings and creates JSX elements. See [[summaryType Advanced Settings]] for more details on how to use the extended settings.
+
+```jsx
+// string
+<OrdinalFrame summaryType="violin" ... />
+
+// object
+<OrdinalFrame summaryType={{ type: "joy", amplitude: 30 }} ... />
+```
 
 ### summaryStyle: { _object_ | _function_ }
 A React style object or a function taking a single datapoint and returning a React style object. This is applied to each piece.
 
+```jsx
+// object
+<OrdinalFrame summaryStyle={{ fill: "red" }} ... />
+
+// function
+<OrdinalFrame summaryStyle={d => ({ fill: d.color })} ... />
+```
+
 ### summaryClass: { _string_ | _function_ }
 A string or function that takes a piece and returns a string that is assigned to that piece's class.
+
+```jsx
+// string
+<OrdinalFrame summaryClass="cool-class" ... />
+
+// function
+<OrdinalFrame summaryClass={d => d.customClass} ... />
+```
 
 ### summaryPosition: { _function_ }
 A function that takes a the `middle` of a `summary`, the `key`, and the index of the summary and returns a value that will be applied across the axis of the projection with `translate` (x for vertical projections, y for horizontal projections).
@@ -260,8 +285,21 @@ A function that takes a the `middle` of a `summary`, the `key`, and the index of
 ### tooltipContent: { _function_ }
 A function returning JSX HTML to display in the tooltip (only active if `hoverAnnotation` or `pieceHoverAnnotation` is set to `true`). The tooltip is passed the array of pieces associated with the column being hovered. The content is placed on and directly above the hovered point, so take that into account when using CSS to style the position and any additional elements. You can drop any HTML into this floating div, including another frame, if you want to have data visualization in your data visualization so you can visualize while you visualize.
 
+```jsx
+<OrdinalFrame
+   tooltipContent={d => <div className="tooltip-content">
+     <p>{d.name}</p>
+     <p>{d.value}</p>
+   </div>}
+/>
+```
+
 ### axis: { _object_ }
 An object that define the range axis. These objects roughly correspond to the options in `d3-axis`, with extended options such as `label`. Use oLabel to set labels for the columns.
+```jsx
+<OrdinalFrame
+   axis={{ orient: "left" }}
+/>
 
 ### legend: { _object_ }
 An object that defines the legend to be displayed on the frame. It uses the format seen in [<Legend>](legend)
@@ -281,11 +319,34 @@ An object that defines the legend to be displayed on the frame. It uses the form
 
 ```
 
-### oLabel: { _bool_ | _function_ }
-Whether to show a labels for each column (simple boolean `true`) or a function that takes the string value associated with the column (from your oAccessor) and returns JSX centered on the basic title location.
+### oLabel: { _bool_ | _function_ | _object_ }
+Whether to show a labels for each column (simple boolean `true`) or a function that takes the string value associated with the column (from your oAccessor) and returns JSX centered on the basic title location. Or an object with a `label` prop that can be a bool or a function allowing for more complex placement. Currently this is just an `orient` prop that can be `"right"` or `"top"` to change the label position from the default left (for horizontal) or right (for vertical) or `"stem"` or `"center"` to change a radial label from its default edge as well as a `padding` prop that determines the outset or inset of a label in radial mode.
+
+```jsx
+// boolean
+<OrdinalFrame oLabel={true} ... />
+
+// function
+<OrdinalFrame oLabel={d => <text fontSize={36}>{d}</text> } ... />
+
+// object
+<OrdinalFrame oLabel={
+   { label: true,
+     orient: "stem",
+     padding: -5  }
+} ... />
+```
 
 ### annotations: { _array_ }
-An array of objects to be processed using the frame's built-in annotation rules or the custom defined rules.
+An array of objects to be processed using the frame's built-in annotation rules or the custom defined rules. See [[Using Annotations]] for more details.
+
+```jsx
+<OrdinalFrame
+   annotations={[
+      { type: "or", valueL 5, category: "tomatoes", label: "5 of these tomatoes" }
+   ]}
+ />
+```
 
 ### svgAnnotationRules: { _function_ }
 A function that takes an annotation object and returns a JSX SVG  element. The function is sent `{ d, i, oScale, rScale, oAccessor, rAccessor, ordinalFrameProps, adjustedPosition, adjustedSize, annotationLayer, ordinalFrameState }`
