@@ -26,6 +26,7 @@ import { XYFrame } from 'semiotic'
   - [invertX: { _boolean_ }](#invertx--boolean-)
   - [invertY: { _boolean_ }](#inverty--boolean-)
   - [showLinePoints: { _boolean_ }](#showlinepoints--boolean-)
+  - [baseMarkProps: { _object_ }](#baseMarkProps--object-)
 - [Point Rendering](#point-rendering)
   - [points: { [_data_] }](#points--data-)
   - [pointStyle: { _object_ | _function_ }](#pointstyle--object--function-)
@@ -59,6 +60,8 @@ import { XYFrame } from 'semiotic'
   - [matte: { _boolean_ }](#matte--boolean-)
   - [backgroundGraphics: { _array_ | _JSX_ }](#backgroundgraphics--array--jsx-)
   - [foregroundGraphics: { _array_ | _JSX_ }](#foregroundgraphics--array--jsx-)
+  - [canvasPostProcess: { _"chuckClose"_ | _function_ }](#foregroundgraphics--chuckClose--function-)
+
 - [Interaction](#interaction)
   - [hoverAnnotation: { _bool_ | _array_ }](#hoverannotation--bool--array-)
   - [customHoverBehavior: { _function_ }](#customhoverbehavior--function-)
@@ -161,7 +164,6 @@ If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis
 /*onChange with setting extent */
 <XYFrame xExtent={ { extent: [20, undefined], onChange: d => { console.log(d) } } } ... />
 ```
-
 
 ### yExtent: { [_min_, _max_] }
 If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
