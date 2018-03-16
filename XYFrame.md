@@ -201,6 +201,15 @@ If _showLinePoints_ is specified, displays the points that make up the line and/
 <XYFrame showLinePoints={ true } ... />
 ```
 
+### baseMarkProps: { _object_ }
+If _baseMarkProps_ is specified, the object sent will be spread to all marks that are generated in the frame. This is useful for any props that might be shared by all pieces, and especially useful to set the animation duration for the marks if you want to adjust from the default 1s duration. 
+
+```jsx
+<XYFrame 
+ baseMarkProps={{ transitionDuration: { default: 500, fill: 2500 }}}
+/>
+```
+
 ## Point Rendering
 ### points: { [_data_] }
 An _array_ of arrays or objects representing individual points on a chart. If you want to show points on a line or area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
@@ -534,8 +543,38 @@ backgroundGraphics={<image src="amazing.gif" />}
 A JSX or array of JSX to display in front of the chart.
 ```jsx
 <XYFrame
-foregroundGraphics={<image src="copyright.png" />}
+   foregroundGraphics={<image src="copyright.png" />}
 />
+```
+
+### canvasPostProcess: { _"chuckClose"_ | _function_ }
+Any HTML5 canvas processing that you might want to do to your canvas rendered elements. It has a built in transformation that makes your dataviz look like a Chuck Close painting or you can write a custom function.
+
+```jsx
+//Chuck Close
+<XYFrame
+   canvasPostProcess="chuckClose"
+/>
+
+//function option creating a glowing effect
+<XYFrame
+   canvasPostProcess={(canvas, context, size) => {
+  const dataURL = canvas.toDataURL("image/png")
+  const baseImage = document.createElement("img")
+
+  baseImage.src = dataURL
+  baseImage.onload = () => {
+    context.clearRect(0, 0, size[0] + 120, size[1] + 120)
+    context.filter = "blur(10px)"
+    context.drawImage(baseImage, 0, 0)
+    context.filter = "blur(5px)"
+    context.drawImage(baseImage, 0, 0)
+    context.filter = "none"
+    context.drawImage(baseImage, 0, 0)
+  }
+}}
+/>
+
 ```
 
 ## Interaction
