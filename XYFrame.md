@@ -1,6 +1,6 @@
 A [`<Frame>`](https://github.com/emeeks/semiotic/wiki/API-Reference#frames) that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, line, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on each element's corresponding properties. XYFrame data elements are accessible by tabbing to the data group (points, lines or areas) and hitting enter to arrow-key navigate through the data elements.
 
-```js
+```jsx
 import { XYFrame } from 'semiotic'
 
 <XYFrame
@@ -80,14 +80,14 @@ If _size_ is specified, sets the width and height of the frame from the array of
 
 **Note**: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
 
-```html
+```jsx
 <XYFrame size={ [500,500] } ... />
 ```
 
 ### xAccessor: { _string_ | _function_ }
 If _xAccessor_ is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to access the _x_ value(s). A function can also be used to access the _x_ value(s).
 
-```html
+```jsx
 <!-- String option -->
 <!-- e.g. data=[{x: 1, y: 2}, {x:2, y: 4}, ... ] -->
 <XYFrame xAccessor={ "x" } ... />
@@ -100,7 +100,7 @@ If _xAccessor_ is specified, determines how _x_ values are accessed from the dat
 ### yAccessor: { _string_ | _function_ } 
 If _yAccessor_ is specified, determines how _y_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _y_ value(s). A function can also be used to access the _y_ value(s).
 
-```html
+```jsx
 <!-- String option -->
 <!-- e.g. data=[{x: 1, y: 2}, {x: 2, y: 4}, ... ] -->
 <XYFrame yAccessor={ "y" } ... />
@@ -113,7 +113,7 @@ If _yAccessor_ is specified, determines how _y_ values are accessed from the dat
 ### title: { _string_ | _JSX_ }
 If _title_ is specified, sets the text for the chart title, which appears centered at the top of the chart. The title can be either a string or JSX object.
 
-```html
+```jsx
 <!-- String option -->
 <XYFrame title={ "Chart Title" } ... />
 
@@ -123,7 +123,7 @@ If _title_ is specified, sets the text for the chart title, which appears center
 ### margin: { _number_ | _object_ }
 If _margin_ is specified, sets the margin(s) on the frame. The margin can be set to one number, which is applied equally to all sides, or as an object.
 
-```html
+```jsx
 <!-- Single number option -->
 <XYFrame margin={ 10 } ... />
 
@@ -134,14 +134,14 @@ If _margin_ is specified, sets the margin(s) on the frame. The margin can be set
 ### xScaleType: { _d3-scale_ }
 Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the _x_ axis. Defaults to [`scaleLinear()`](https://github.com/d3/d3-scale#scaleLinear).
 
-```html
+```jsx
 <XYFrame xScaleType={ d3.scaleTime() } ... />
 ```
 
 ### yScaleType: { _d3-scale_ }
 Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the _y_ axis. Defaults to [`scaleLinear()`](https://github.com/d3/d3-scale#scaleLinear).
 
-```html
+```jsx
 <XYFrame yScaleType={ d3.scaleLinear() } ... />
 ```
 
@@ -166,7 +166,7 @@ If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis
 ### yExtent: { [_min_, _max_] }
 If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
 
-```html
+```jsx
 <!-- min and max values set -->
 <XYFrame yExtent={ [0,500] } ... />
 
@@ -183,21 +183,21 @@ If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis
 ### invertX: { _boolean_ }
 If _invertX_ is specified, inverts the _x_ axis such that the _min_ and _max_ values are transposed.
 
-```html
+```jsx
 <XYFrame invertX={ true } ... />
 ```
 
 ### invertY: { _boolean_ }
 If _invertY_ is specified, inverts the _y_ axis such that the _min_ and _max_ values are transposed.
 
-```html
+```jsx
 <XYFrame invertY={ true } ... />
 ```
 
 ### showLinePoints: { _boolean_ }
-If _showLinePoints_ is specified, displays the points that make up the line and/or area elements.
+If _showLinePoints_ is specified, displays the points that make up the line and/or area elements. These points will be styled just like points that are added to the `points` array using `pointStyle` or `pointClass`  with the only difference being that points will have a `parentLine` or `parentArea` property that will point to the line or area that this point is a part of.
 
-```html
+```jsx
 <XYFrame showLinePoints={ true } ... />
 ```
 
@@ -205,7 +205,7 @@ If _showLinePoints_ is specified, displays the points that make up the line and/
 ### points: { [_data_] }
 An _array_ of arrays or objects representing individual points on a chart. If you want to show points on a line or area chart, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
-```js
+```jsx
 var points = [[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]];
 
 function MyScatterPlot() {
@@ -217,9 +217,9 @@ function MyScatterPlot() {
 ``` 
 
 ### pointStyle: { _object_ | _function_ }
-If _pointStyle_ is specified, sets the inline css `style` of each point element.
+If _pointStyle_ is specified, sets the inline css `style` of each point element. This can be a JSX style object or a function that is passed the point data and returns a JSX style object.
 
-```html
+```jsx
 <!-- Object option -->
 <XYFrame pointStyle={ { fill: "red", stroke: "grey", strokeWidth: 1 } } ... />
 
@@ -231,9 +231,9 @@ If _pointStyle_ is specified, sets the inline css `style` of each point element.
 ```
 
 ### pointClass: { _string_ | _function_ }
-If _pointClass_ is specified, sets the css `class` of each point element. 
+If _pointClass_ is specified, sets the css `class` of each point element. This can be a string class name or a function that takes the point data and returns a string.
 
-```html
+```jsx
 <!-- String option -->
 <XYFrame pointClass={ "scatter-points" } ... />
 
@@ -244,12 +244,12 @@ If _pointClass_ is specified, sets the css `class` of each point element.
 ### canvasPoints: { _boolean_ | _function_ }
 If _canvasPoints_ is specified, determines whether or not to render points to [Canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) instead of [SVG](https://developer.mozilla.org/en-US/docs/Web/SVG). The _canvasPoints_ attribute accepts a boolean or a function that evaluates each point and returns a boolean.
 
-```html
+```jsx
 <!-- Boolean option -->
 <XYFrame canvasPoints={ true } ... />
 
-<!-- Function option -->
-<XYFrame canvasPoints={ d => d.radius === 5 } ... />
+<!-- Function option rendering only points with a size value of smaller than 5 with canvas -->
+<XYFrame canvasPoints={ d => d.size < 5 } ... />
 ```
 
 ### customPointMark: { _JSX_ | _function_ }
@@ -257,7 +257,7 @@ If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com
 
 **Note**: The value(s) of the [`pointStyle`](#pointstyle--object--function-) attribute is then applied to the custom mark, but only at the top level. So if you want to make multipart graphical objects, have the customPointMark declare the style.
 
-```html
+```jsx
 <!-- JSX option -->
 <XYFrame customPointMark={ <Mark markType="rect" /> } ... />
 
@@ -269,7 +269,7 @@ If _customPointMark_ is specified, renders a _JSX_ [`<Mark>`](https://github.com
 ### lines: { [_data_] }
 An _array_ of arrays or objects representing individual points along a line. If you want to show points along the line, use the [`showLinePoints`](#showlinepoints-boolean) property.
 
-```js
+```jsx
 var lines = [[[1,2], [3,4], [5,8], [7,16], [9,32], [11,64], [13,128]]];
 
 function MyLineChart() {
@@ -283,7 +283,7 @@ function MyLineChart() {
 ### lineDataAccessor: { _string_ | _function_ }
 If _lineDataAccessor_ is specified, determines how line _coordinates_ are accessed from the data array passed to the [`lines`](#lines--data-) attribute. Defaults to `coordinates`.
 
-```html
+```jsx
 <!-- String option -->
 <XYFrame lineDataAccessor={ "lineValues" } ... />
 
@@ -294,18 +294,18 @@ If _lineDataAccessor_ is specified, determines how line _coordinates_ are access
 ### lineType: { _string_ | _object_ }
 If _lineType_ is specified, renders one of the supported [line types](https://github.com/emeeks/semiotic/wiki/lineType-Advanced-Settings). The attribute accepts a _string_ corresponding to one of the supported line types or an _object_ with a `type` key and _string_ value corresponding to one of the supported line types. An optional `options` key on the _object_ that determines how the lines are generated is also supported.
 
-```html
+```jsx
 <!-- String option -->
-<XYFrame lineType={ "dividedLine" } ... />
+<XYFrame lineType={ "stackedarea" } ... />
 
 <!-- Object option -->
-<XYFrame lineType={ { type: "dividedLine", options: {} } } ... />
+<XYFrame lineType={ { type: "stackedarea", sort: (a,b) => a.level - b.level } } ... />
 ```
 
 ### lineStyle: { _object_ | _function_ }
-If _lineStyle_ is specified, sets the inline css `style` of each line element.
+If _lineStyle_ is specified, sets the inline css `style` of each line element. This can be a JSX style object or a function that takes the line data and returns a JSX style object.
 
-```html
+```jsx
 <!-- Object option -->
 <XYFrame lineStyle={ { stroke: "#e3e3e3", strokeWidth: 2 } } ... />
 
@@ -317,9 +317,9 @@ If _lineStyle_ is specified, sets the inline css `style` of each line element.
 ```
 
 ### lineClass: { _string_ | _function_ }
-If _lineClass_ is specified, sets the css `class` of each line element. 
+If _lineClass_ is specified, sets the css `class` of each line element. This can take a string or a function that evaluates the line data and returns a string.
 
-```html
+```jsx
 <!-- String option -->
 <XYFrame lineClass={ "line" } ... />
 
@@ -328,9 +328,9 @@ If _lineClass_ is specified, sets the css `class` of each line element.
 ```
 
 ### lineIDAccessor: { _string_ | _function_ }
-If _lineIDAccessor_ is specified, sets the [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) attribute of the corresponding line. The _lineIDAccessor_ accepts a _string_ or a _function_ that returns a _string_ indicating the `id` name. Defaults to `"id"`.
+If _lineIDAccessor_ is specified, sets the id of the corresponding line. The _lineIDAccessor_ accepts a _string_ or a _function_ that returns a _string_ indicating the `id` name. Defaults to `"semioticLineID"`. The ID value is used to place annotations relative along the line.
 
-```html
+```jsx
 <!-- String option -->
 <XYFrame lineIDAccessor={ "myLineId" } ... />
 
@@ -339,27 +339,27 @@ If _lineIDAccessor_ is specified, sets the [`id`](https://developer.mozilla.org/
 ```
 
 ### customLineMark: { _function_ }
-Is _customLineMark_ is specified, renders a custom _JSX_ element for each line. For example, [`<DividedLines>`]() can be used in replace of normal lines or other [line generators]() taking advantage of the `<Frame>`'s settings. The _customLineMark_ attribute accepts a function that returns a _JSX_ object
+Is _customLineMark_ is specified, renders a custom _JSX_ element for each line. For example, `<DividedLine>` can be used in place of normal lines or other line generators taking advantage of the `<Frame>`'s settings. The _customLineMark_ attribute accepts a function that returns a _JSX_ object
 
-```html
+```jsx
 <XYFrame customLineMark={ d => (<DividedLines ... />) } ... />
 ```
 
 ### canvasLines: { _boolean_ | _function_ }
 If _canvasLines_ is specified, renders line elements in [`Canvas`](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). The _canvasLines_ attribute accepts a boolean or a function that evaluates a line and returns a boolean that determines whether or not to render the line to `Canvas` instead of [`SVG`](https://developer.mozilla.org/en-US/docs/Web/SVG).
 
-```html
+```jsx
 <!-- Boolean option -->
 <XYFrame canvasLines={ true } ... />
 
-<!-- Function option -->
-<XYFrame canvasLines={ (d, i) => } ... />
+<!-- Function option drawing only the even lines with canvas -->
+<XYFrame canvasLines={ (d, i) => i%2 === 0 } ... />
 ```
 
 ### defined: { _function_ }
-If _defined_ is specified, sets the accessor function that controls where the line is defined. Similar to [D3's `line.defined` API](https://github.com/d3/d3-shape/blob/master/README.md#line_defined).
+If _defined_ is specified, sets the accessor function that controls where the line is defined. Similar to [D3's `line.defined` API](https://github.com/d3/d3-shape/blob/master/README.md#line_defined). Lines will be rendered with gaps where there is no defined data.
 
-```html
+```jsx
 <XYFrame defined={ d => !isNaN(d[1]) } ... />
 ```
 
