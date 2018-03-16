@@ -1,6 +1,6 @@
 A `<Frame>` that displays continuous data along the _ordinal_ and _range_ axes. Examples include bar charts, pie charts (which map the ordinal axis radially), violin plots, timelines and funnel diagrams. `<OrdinalFrame>` charts render [pieces](#piece-rendering) and [summaries](#summary-rendering). Rendering and styling is based on each element's corresponding properties. OrdinalFrame data elements are accessible by tabbing to the data group (pieces or summaries) and hitting enter to arrow-key navigate through the data elements.
 
-```js
+```jsx
 import { OrdinalFrame } from 'semiotic'
 
 <OrdinalFrame
@@ -67,40 +67,40 @@ If _size_ is specified, sets the width and height of the frame from the array of
 
 Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
 
-```html
+```jsx
 <OrdinalFrame size={[500,500]} ... />
 ```
 
 ### rAccessor: {_string_ | _function_}
 If _rAccessor_ is specified, determines how _range_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _range_ value(s). A function can also be used to access the _range_ value(s).
 
-```html
-<!-- String option -->
-<!-- e.g. data=[{value: 1, column: 1}, {value: 4, column: 2}, ... ] -->
+```jsx
+/*String option
+e.g. data=[{value: 1, column: 1}, {value: 4, column: 2}, ... ]*/
 <OrdinalFrame rAccessor={"value"} ... />
 
-<!-- Function option -->
-<!-- e.g. data=[[1, "art"], [2, "science"], ... ] -->
+/*Function option
+e.g. data=[[1, "art"], [2, "science"], ... ]*/
 <OrdinalFrame rAccessor={d => d[0]} ... />
 ```
 
 ### oAccessor: {_string_ | _function_}
 If _oAccessor_ is specified, determines how _ordinal_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _ordinal_ value(s). A function can also be used to access the _ordinal_ value(s).
 
-```html
-<!-- String option -->
-<!-- e.g. data=[{value: 1, column: 1}, {value: 4, column: 2}, ... ] -->
+```jsx
+/*String option
+e.g. data=[{value: 1, column: 1}, {value: 4, column: 2}, ... ]*/
 <OrdinalFrame oAccessor={"column"} ... />
 
-<!-- Function option -->
-<!-- e.g. data=[[1, "art"], [2, "science"], ... ] -->
+/*Function option
+e.g. data=[[1, "art"], [2, "science"], ... ]*/
 <OrdinalFrame oAccessor={d => d[1]} ... />
 ```
 
 ### sortO: {_function_}
 If _sortO_ is specified, sets the sorting function of the columns. By default, the columns are sorted based on data order (the first item of a particular ordinal value will be the first column). The function sent to _sortO_ is a simple array sorting function that takes the string name of ordinal values.
 
-```html
+```jsx
 //sorts by alphabetical order
 <OrdinalFrame sortO={(a,b) => a < b} ... />
 ```
@@ -108,86 +108,136 @@ If _sortO_ is specified, sets the sorting function of the columns. By default, t
 ### projection: {_string_}
 If _projection_ is specified, sets the orientation of the chart. The three possible options are "horizontal", "vertical" or "radial". Defaults to "vertical".
 
-```html
+```jsx
 <OrdinalFrame projection={"horizontal"} ... />
 ```
 ### title: {_string_ | _JSX_}
 If _title_ is specified, sets the text for the chart title, which appears centered at the top of the chart. The title can be either a string or JSX object.
 
-```html
-<!-- String option -->
+```jsx
+/*String option*/
 <OrdinalFrame title={"Chart Title"} ... />
 
-<!-- JSX option -->
+/*JSX option*/
 <OrdinalFrame title={<g><circle r={5} /><text>Chart Title</text></g>} ... />
 
 ```
 
 ### margin: {_number_ | _object_}
-If _margin_ is specified, sets the margin(s) on the frame. The margin can be set to one number, which is applied equally to all sides, or as an object.
+If _margin_ is specified, sets the margin(s) on the frame. The margin can be set to one number, which is applied equally to all sides, or as an object. So it's more like CSS _padding_.
 
-```html
-<!-- Single number option -->
+```jsx
+/*Single number option*/
 <OrdinalFrame margin={10} ... />
 
-<!-- Object option -->
+/*Object option*/
 <OrdinalFrame margin={{ top: 5, bottom: 10, left: 15, right: 20 }} ... />
 ```
 ### rScaleType: {_d3-scale_}
 Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the range. Defaults to [scaleLinear()](https://github.com/d3/d3-scale#scaleLinear).
 
-```html
+```jsx
 <OrdinalFrame rScaleType={d3.scaleTime()} ... />
 ```
 
 ### oScaleType: {_d3-scale_}
 Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the ordinal values. Changing this can have strange effects.
 
-```html
+```jsx
 <OrdinalFrame oScaleType={d3.scaleThreshold()} ... />
 ```
-### rExtent: {[_min_, _max_]}
-If _rExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _range_. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
+### rExtent: {[_min_, _max_] | _object_}
+If _rExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _range_. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent. If you send an object you can register a function to fire when the extent is recalculated that returns the calculated extent.
 
-```html
-<!-- min and max values set -->
+```jsx
+/*min and max values set*/
 <OrdinalFrame rExtent={[20,250]} ... />
 
-<!-- only min value set -->
+/*only min value set*/
 <OrdinalFrame rExtent={[20, undefined]} ... />
+
+/*log calculated extent*/
+<OrdinalFrame rExtent={{ onChange: d => console.log("calculated extent: ", d) }} ... />
+
+/*log calculated extent and set extent*/
+<OrdinalFrame
+   rExtent={{ extent: [20, undefined], onChange: d => console.log("calculated extent: ", d) }}
+... />
 ```
-### invertR: bool
+
+### invertR: { _bool_ }
 Flip range so that the min is on the left or top.
 
-### data:  {[ { column: "a", value: 5 }, { column: "b", value: 3 } ...]}
+### data: { _array_ }
 An array of objects or numerical values used to render both summary and piece visualizations in OrdinalFrame. The column of the data is based on its oAccessor value, while its position or height is determined by its rAccessor value.
+
+```jsx
+<OrdinalFrame
+   data={[ { column: "a", value: 5 }, { column: "b", value: 3 } ...]}
+/>
+```
 
 ### oPadding: { _number_ }
 The distance in pixels between each column.
 
+```jsx
+<OrdinalFrame
+   oPadding={5}
+/>
+```
+
 ### dynamicColumnWidth: {_string_ | _func_ }
 If _dynamicColumnWidth_ is specified, sets the column width of the frame based on the data. If a string, then columnWidth is proportionate to the total value of the string property for each column, for instance used in the Marimekko Chart example where bar width is based on the total value for that bar. If set to a function, the function is passed an array of pieces in that column which you can measure in any way you want, for instance in the Joy Plot example this is used to calculate the max value of a column and sets the column width proportional to that value.
 
-```html
-<!-- String option -->
+```jsx
+/*String option*/
 <OrdinalFrame dynamicColumnWidth={"value"} ... />
 
-<!-- Function option -->
+/*Function option*/
 <OrdinalFrame dynamicColumnWidth={pieces => max(pieces.map(p => p.value))} ... />
 ```
 
-## Piece Rendering
+### pixelColumnWidth: { _number_ }
+If _pixelColumnWidth_ is specified, the row (in the case of horizontal) or column (in the case of vertical) size will be fixed to the number specified. The corresponding size setting will be ignored as the height or width of the chart will be based on the number of columns times the set value.
 
+```jsx
+<OrdinalFrame pixelColumnWidth={40} ... />
+```
+
+## Piece Rendering
 "Piece" refers to the individual components of data visualization forms like bar charts and swarm plots. A "piece" of a bar chart is a segment in a stacked bar chart or the entire bar of a simple bar chart, or one of the circles in a swarm plot.
 
 ### type { _string_ | _object_ | _func_ }
 A string ("bar", "clusterbar", "swarm", "point", "none") or object with `type` equal to one of those strings to use method-specific options such as { type: "swarm", r: 8 }`, or a function that takes data and the OrdinalFrame calculated settings and creates JSX elements. See the Waterfall Chart in the interactive examples to see how to use custom type functions.
+```jsx
+// basic
+<OrdinalFrame type="bar" ... />
+
+// with options
+<OrdinalFrame type={{ type: "swarm", r: 20, customMark: d => <circle r={20} fill: "red" />}} ... />
+```
 
 ### style: { _object_ | _function_ }
 A React style object or a function taking a single datapoint and returning a React style object. This is applied to each piece.
 
+```jsx
+// object
+<OrdinalFrame style={{ fill: "red" }} ... />
+
+// function
+<OrdinalFrame style={d => ({ fill: d.color })} ... />
+```
+
 ### pieceClass: { _string_ | _function_ }
 A string or function that takes a piece and returns a string that is assigned to that piece's class.
+
+```jsx
+// object
+<OrdinalFrame pieceClass="cool-piece" ... />
+
+// function
+<OrdinalFrame pieceClass={d => d.classSettings} ... />
+```
 
 ## Summary Rendering
 
