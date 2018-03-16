@@ -1,4 +1,4 @@
-A [`<Frame>`](https://github.com/emeeks/semiotic/wiki/API-Reference#frames) that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, line, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on each element's corresponding properties.
+A [`<Frame>`](https://github.com/emeeks/semiotic/wiki/API-Reference#frames) that displays continuous data along the _x_ and _y_ axis. Examples include time series charts, scatterplots, line, and area charts. `<XYFrame>` charts render [points](#point-rendering), [lines](#line-rendering), and/or [area](#area-rendering) elements. Rendering and styling is based on each element's corresponding properties. XYFrame data elements are accessible by tabbing to the data group (points, lines or areas) and hitting enter to arrow-key navigate through the data elements.
 
 ```js
 import { XYFrame } from 'semiotic'
@@ -76,7 +76,7 @@ import { XYFrame } from 'semiotic'
 ## General Properties
 
 ### size: { [_width_, _height_] }
-If _size_ is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively.
+If _size_ is specified, sets the width and height of the frame from the array of values. The array must contain two numbers which represents the width and height, respectively. Size defaults to `[500,500]`.
 
 **Note**: _Margin_ will not be added to the frame size. It's more like CSS _padding_.
 
@@ -85,7 +85,7 @@ If _size_ is specified, sets the width and height of the frame from the array of
 ```
 
 ### xAccessor: { _string_ | _function_ }
-If _xAccessor_ is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to assess the _x_ value(s). A function can also be used to access the _x_ value(s).
+If _xAccessor_ is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to access the _x_ value(s). A function can also be used to access the _x_ value(s).
 
 ```html
 <!-- String option -->
