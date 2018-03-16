@@ -146,15 +146,22 @@ Custom [D3 scale](https://github.com/d3/d3-scale#d3-scale) for the _y_ axis. Def
 ```
 
 ### xExtent: { [_min_, _max_] }
-If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
+If _xExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _x_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent. The extent exposes an `onChange` callback function that updates with the calculated extent value.
 
-```html
+```jsx
 <!-- min and max values set -->
 <XYFrame xExtent={ [20,250] } ... />
 
 <!-- only min value set -->
 <XYFrame xExtent={ [20, undefined] } ... />
+
+<!-- onChange without setting extent -->
+<XYFrame xExtent={ { onChange: d => { console.log(d) } } } ... />
+
+<!-- onChange with setting extent -->
+<XYFrame xExtent={ { extent: [20, undefined], onChange: d => { console.log(d) } } } ... />
 ```
+
 
 ### yExtent: { [_min_, _max_] }
 If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis. The array may contain two numbers, or it can contain a number and an `undefined` value, if you only want to set the min or max extent.
@@ -165,6 +172,12 @@ If _yExtent_ is specified, sets the _min_ and/or _max_ value(s) for the _y_ axis
 
 <!-- only max value set -->
 <XYFrame yExtent={ [undefined, 350] } ... />
+
+<!-- onChange without setting extent -->
+<XYFrame yExtent={ { onChange: d => { console.log(d) } } } ... />
+
+<!-- onChange with setting extent -->
+<XYFrame yExtent={ { extent: [undefined, 350], onChange: d => { console.log(d) } } } ... />
 ```
 
 ### invertX: { _boolean_ }
