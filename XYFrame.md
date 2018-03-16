@@ -88,12 +88,12 @@ If _size_ is specified, sets the width and height of the frame from the array of
 If _xAccessor_ is specified, determines how _x_ values are accessed from the data array. In the case the data consists of an array of objects, a string can be used to access the _x_ value(s). A function can also be used to access the _x_ value(s).
 
 ```jsx
-<!-- String option -->
-<!-- e.g. data=[{x: 1, y: 2}, {x:2, y: 4}, ... ] -->
+/* String option
+e.g. data=[{x: 1, y: 2}, {x:2, y: 4}, ... ] */
 <XYFrame xAccessor={ "x" } ... />
 
-<!-- Function option -->
-<!-- e.g. data=[[1, 2], [2, 4], ... ] -->
+/* Function option
+e.g. data=[[1, 2], [2, 4], ... ] */
 <XYFrame xAccessor={ d => d[0] } ... />
 ```
 
