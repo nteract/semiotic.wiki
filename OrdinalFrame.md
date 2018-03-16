@@ -1,4 +1,4 @@
-A `<Frame>` that displays continuous data along the _ordinal_ and _range_ axes. Examples include bar charts, pie charts (which map the ordinal axis radially), violin plots, timelines and funnel diagrams. `<OrdinalFrame>` charts render [pieces](#piece-rendering) and [summaries](#summary-rendering). Rendering and styling is based on each element's corresponding properties.
+A `<Frame>` that displays continuous data along the _ordinal_ and _range_ axes. Examples include bar charts, pie charts (which map the ordinal axis radially), violin plots, timelines and funnel diagrams. `<OrdinalFrame>` charts render [pieces](#piece-rendering) and [summaries](#summary-rendering). Rendering and styling is based on each element's corresponding properties. OrdinalFrame data elements are accessible by tabbing to the data group (pieces or summaries) and hitting enter to arrow-key navigate through the data elements.
 
 ```js
 import { OrdinalFrame } from 'semiotic'
