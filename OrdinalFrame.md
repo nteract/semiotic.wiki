@@ -301,21 +301,26 @@ An object that define the range axis. These objects roughly correspond to the op
    axis={{ orient: "left" }}
 />
 
+```
+
 ### legend: { _object_ }
 An object that defines the legend to be displayed on the frame. It uses the format seen in [<Legend>](legend)
 
 ```jsx
-<OrdinalFrame legend={{
-        legendGroups: [
-          {
-            styleFn: d => ({ fill: d.color, stroke: "black" }),
-            items: [
-              { label: "Area 1", color: "red" },
-              { label: "Area 2", color: "blue" }
-            ]
-          }
-        ]
-      }} ... />
+<OrdinalFrame
+  legend={{
+    legendGroups: [
+      {
+        styleFn: d => ({ fill: d.color, stroke: 'black' }),
+        items: [
+          { label: 'Area 1', color: 'red' },
+          { label: 'Area 2', color: 'blue' },
+        ],
+      },
+    ],
+  }}
+  ...
+/>
 
 ```
 
