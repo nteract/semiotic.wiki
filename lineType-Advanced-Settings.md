@@ -9,6 +9,8 @@ As with other data visualization types in the various frames, [[XYFrame]] will l
 ...while this sends custom settings to render a stacked area chart with a curve preserving monotonicity:
 
 ```html
+import { curveMonotoneX } from 'd3-shape'
+
 <XYFrame
    areaType={{ type: "stackedarea", interpolator: curveMonotoneX  }}
 />
