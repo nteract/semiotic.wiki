@@ -23,6 +23,12 @@ To turn on tooltips for any frame:
   position: absolute;
   z-index: 99;
  }
+
+circle.frame-hover {
+  fill: none;
+  stroke: black;
+  r: 10;
+}
 ```
 
 Semiotic automatically creates a voronoi of hoverable regions on your chart. For ORFrame, it defaults to hovering for the entire column, if you'd prefer to have hover enabled for individual pieces, you can set `pieceHoverAnnotation` to `true`.
