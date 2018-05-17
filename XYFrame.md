@@ -66,7 +66,7 @@ import { XYFrame } from 'semiotic'
   - [hoverAnnotation: { _bool_ | _array_ }](#hoverannotation--bool--array-)
   - [customHoverBehavior: { _function_ }](#customhoverbehavior--function-)
   - [customClickBehavior: { _function_ }](#customclickbehavior--function-)
-  - [customDoubleclickBehavior: { _function_ }](#customdoubleclickbehavior--function-)
+  - [customDoubleClickBehavior: { _function_ }](#customdoubleclickbehavior--function-)
   - [interaction: { _object_ }](#interaction--object-)
 - [Miscellaneous](#miscellaneous)
   - [dataVersion: { _string_ }](#dataversion--string-)
@@ -614,11 +614,11 @@ A function to fire on click that passes the data being hovered over.
 />
 ```
 
-### customDoubleclickBehavior: { _function_ }
+### customDoubleClickBehavior: { _function_ }
 A function to fire on doubleclick that passes the data being hovered over.
 ```jsx
 <XYFrame
-   customDoubleclickBehavior={d => {this.setState({ doubleclicked: d })}}
+   customDoubleClickBehavior={d => {this.setState({ doubleclicked: d })}}
 />
 ```
 
