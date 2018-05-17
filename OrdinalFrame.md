@@ -51,7 +51,7 @@ import { OrdinalFrame } from 'semiotic'
     - [pieceHoverAnnotation: {  _bool_ | _object_  }](#piecehoverannotation--bool---object-)
     - [customHoverBehavior: { _function_ }](#customhoverbehavior--function-)
     - [customClickBehavior: { _function_ }](#customclickbehavior--function-)
-    - [customDoubleclickBehavior: { _function_ }](#customdoubleclickbehavior--function-)
+    - [customDoubleClickBehavior: { _function_ }](#customdoubleclickbehavior--function-)
     - [interaction: { _object_ }](#interaction--object-)
   - [Miscellaneous](#miscellaneous)
     - [name: { _string_ }](#name--string-)
@@ -381,7 +381,7 @@ A function to fire on hover that passes the column or piece being hovered over.
 ### customClickBehavior: { _function_ }
 A function to fire on click that passes the column or piece being hovered over.
 
-### customDoubleclickBehavior: { _function_ }
+### customDoubleClickBehavior: { _function_ }
 A function to fire on doubleclick that passes the column or piece being hovered over.
 
 ### interaction: { _object_ }
