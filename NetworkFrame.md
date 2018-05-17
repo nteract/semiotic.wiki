@@ -47,7 +47,7 @@ import { NetworkFrame } from 'semiotic'
     - [hoverAnnotation: { _bool_ }](#hoverannotation--bool)
     - [customHoverBehavior: { _function_ }](#customhoverbehavior--function)
     - [customClickBehavior: { _function_ }](#customclickbehavior--function)
-    - [customDoubleclickBehavior: { _function_ }](#customdoubleclickbehavior--function)
+    - [customDoubleClickBehavior: { _function_ }](#customdoubleclickbehavior--function)
     - [interaction: { _object_ }](#interaction--object)
   - [Miscellaneous](#miscellaneous)
     - [name: { _string_ }](#name--string)
@@ -329,7 +329,7 @@ A function to fire on hover of the node being hovered over.
 ### customClickBehavior: { _function_ }
 A function to fire on click of the node being hovered over.
 
-### customDoubleclickBehavior: { _function_ }
+### customDoubleClickBehavior: { _function_ }
 A function to fire on doubleclick of the node being hovered over.
 
 ### interaction: { _object_ }
