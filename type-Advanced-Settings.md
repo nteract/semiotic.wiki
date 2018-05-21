@@ -28,6 +28,6 @@ As with other data visualization types in the various frames, [[ORFrame]] will l
 
 ### Bar
 * `innerRadius`: A value in pixels to determine the inner radius of a chart if in _radial_ projection. Has no effect in _horizontal_ or _vertical_.
-* `offsetAngle`: A value in degrees specifying an alternate origin for a chart in the _radial_ projection. A value of 0 is at the top 12 o'clock position, and the chart elements progress clockwise from there. For instance, `offsetAngle: 180` results in a chart that progresses from 6 o'clock clockwise around for 360 degrees.
+* `offsetAngle`: A value in degrees specifying an alternate origin for a chart in the _radial_ projection. A value of 0 is at the top 12 o'clock position (this is the default), and the angles progress clockwise from there. For instance, `offsetAngle: 90` results in a chart that progresses from 3 o'clock clockwise around for a full circle.
 * `angleRange`: An array `[ startDegrees, endDegrees ]` that specifies alternate start and end angles of a chart in the _radial_ projection. A value of 0 is at the top 12 o'clock position and the angles progress clockwise from there. If you want to wrap around through the 12 o'clock position, specify a value greater than 360 for the end angle. For instance, `angleRange: [ 270, 450 ]` results in a chart that progresses from 9 o'clock to 3 o'clock.
 
