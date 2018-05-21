@@ -27,5 +27,6 @@ As with other data visualization types in the various frames, [[ORFrame]] will l
 * `r`: A number determining the size of each circle's radius or a function that takes a datapoint and returns a number setting the circle's radius. Defaults to `3`.
 
 ### Bar
-* `innerRadius`: A value in pixels to determine the inner radius of a chart if in _radial_ projection. Has no effect in _horizontal_ or _vertical_. 
+* `innerRadius`: A value in pixels to determine the inner radius of a chart if in _radial_ projection. Has no effect in _horizontal_ or _vertical_.
+* `angleRange`: An array `[ startDegrees, endDegrees ]` that specifies alternate start and end angles of a chart in the _radial_ projection. A value of 0 is at the top 12 o'clock position, and the angles progress clockwise from there. If you want to wrap around through the 12 o'clock position, specify a value greater than 360 for the end angle. For instance, `[ 270, 450 ]` results in a chart that progresses from 9 o'clock to 3 o'clock. Constraint: `endDegrees - startDegrees` must be less than 360, so for instance, if you use this to relocate the origin of a full-circle pie chart to the 6 o'clock position, `[ 180, 540 ]` will not work; `[ 180.01, 539.99 ]` is a good workaround.
 
