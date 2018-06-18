@@ -18,7 +18,7 @@ import { Axis } from 'semiotic'
 - [tickValues: { _array_ }](#tickvalues--array-)
 - [ticks: { _number_ }](#ticks--number-)
 - [tickFormat: { _function_ }](#tickformat--function-)
-- [tickLineGenerator: { _function_}](#tickLineGenerator--function-)
+- [tickLineGenerator: { _function_ }](#ticklinegenerator--function-)
 - [format: { _string_ }](#format--string-)
 - [rotate: { _number_ }](#rotate--number-)
 - [padding: { _number_ }](#padding--number-)
@@ -83,15 +83,18 @@ A function that takes a tick value and returns the formatted tick value. Overrid
 
 ### tickLineGenerator: { _function_ }
 
-A function that takes axis properties (eg. xy = {x1,y1, x2,y2, tx, ty, value}) and returns a svg path representing a single tick mark.
+A function that takes axis properties (eg. xy = {x1,y1, x2,y2, tx, ty, value}) and returns a JSX object, such as a svg path, representing a single tick mark at the tick location.
 
 ```html
+<axis 
 tickLineGenerator={({ xy }) => (
           <path
             style={{ fill: "lightgrey", stroke: "grey" }}
             d={`M${xy.x1},${xy.y1 - 5}L${xy.x2},${xy.y1 - 5}L${xy.x2},${xy.y1 + 5}L${xy.x1},${xy.y1 + 5}Z`}
           />
         )}
+...
+/>
 ```
 
 ### format: { _string_ }
