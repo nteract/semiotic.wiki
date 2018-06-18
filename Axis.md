@@ -86,7 +86,7 @@ A function that takes a tick value and returns the formatted tick value. Overrid
 A function that takes axis properties (eg. xy = {x1,y1, x2,y2, tx, ty, value}) and returns a JSX object, such as a svg path, representing a single tick mark at the tick location.
 
 ```html
-<axis 
+<Axis 
 tickLineGenerator={({ xy }) => (
           <path
             style={{ fill: "lightgrey", stroke: "grey" }}
