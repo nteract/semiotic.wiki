@@ -314,7 +314,7 @@ If _lineType_ is specified, renders one of the supported [line types](https://gi
 ```
 
 ### lineStyle: { _object_ | _function_ }
-If _lineStyle_ is specified, sets the inline css `style` of each line element. This can be a JSX style object or a function that takes the line data and returns a JSX style object.
+Required to set the inline css `style` of each line element. This can be a JSX style object or a function that takes the line data and returns a JSX style object.
 
 ```jsx
 /*Object option */
