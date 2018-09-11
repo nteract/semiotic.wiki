@@ -70,6 +70,8 @@ Note: _Margin_ will not be added to the frame size. It's more like CSS _padding_
 ### networkType: {_string_ | _object_ | _function_ }
 If _networkType_ is specified, sets the network visualization method. Currently supports "force" or "motifs" or "wordcloud". Each type organizes network data differently, with "force" providing a typical force-directed network layout, _motifs_ creating the same but with disconnected components placed as tiles, and "wordcloud" trying to use rectangular collision detection. Sending an object allows you to adjust advanced settings, like number of iterations and method specific settings like font size for "word cloud".
 
+Another advanced setting for a hierarchical networkType is `hierarchyChildren`, which takes a function.  By default this is equivalent to `d => d.children`.  By setting it to `d => d.values`, for example, one can then use NetworkFrame with a hierarchy as returned by the `nest().entries()` function of d3-collection.
+
 _This will also support a "per-tick" function once the specifications can be figured out._
 
 ```html
