@@ -221,7 +221,7 @@ If targetAccessor is specified, determines how _target_ values are accessed from
 
 <!-- Function option -->
 <!-- e.g. data=[["Red", "Andy"], ["Warden", "Red"], ... ] -->
-<NetworkFrame sourceAccessor={d => d[1]} ... />
+<NetworkFrame targetAccessor ={d => d[1]} ... />
 ```
 
 ### edgeStyle: {_object_ | _function_}
