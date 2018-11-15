@@ -75,10 +75,14 @@ A suggested number of ticks to display.
 
 ### tickFormat: { _function_ }
 
-A function that takes a tick value and returns the formatted tick value. Overrides `format` if both are set.
+A function that takes a tick value and returns the formatted tick value (string or component). Overrides `format` if both are set.
 
 ```html
 <Axis tickFormat={d => `${d} bunnies` } ... />
+```
+
+```html
+<Axis tickFormat={d => <text className="axis-label">{`${d} bunnies`}</text> } ... />
 ```
 
 ### tickLineGenerator: { _function_ }
