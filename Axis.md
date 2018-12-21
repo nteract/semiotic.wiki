@@ -19,7 +19,6 @@ import { Axis } from 'semiotic'
 - [ticks: { _number_ }](#ticks--number-)
 - [tickFormat: { _function_ }](#tickformat--function-)
 - [tickLineGenerator: { _function_ }](#ticklinegenerator--function-)
-- [format: { _string_ }](#format--string-)
 - [rotate: { _number_ }](#rotate--number-)
 - [padding: { _number_ }](#padding--number-)
 - [scale: { _d3-scale_ }](#scale--d3-scale-)
@@ -99,14 +98,6 @@ tickLineGenerator={({ xy }) => (
         )}
 ...
 />
-```
-
-### format: { _string_ }
-
-The numeral.js style formatting string for tick values.
-
-```html
-<Axis format={"0.[0]a"} ... />
 ```
 
 ### rotate: { _number_ }
