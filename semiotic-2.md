@@ -9,6 +9,7 @@ Okay so Semiotic does some things really well but at the same time the developme
 # Things in Semiotic That Should Be Better
 * Semiotic is way too big
 * * There are a lot of libraries that aren't really necessary (like rough) for most use cases and so they should be made more optional to help reduce the size of the library
+* Get rid of Download Button, it's such a hassle and people developing data apps should just make their own on a case-by-case basis
 * There are too many re-renders in too many places
 * Custom type/summaryType/etc
 * Expose the pipeline (under the hood there's a sort of pipeline metaphor that first measures then calculates extents then draws viz then draws interactivity then annotates and it should be more explicitly plug-and-play both to improve the API and make the experience better for contributors)
