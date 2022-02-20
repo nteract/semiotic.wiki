@@ -348,7 +348,7 @@ An array of objects to be processed using the frame's built-in annotation rules 
 ```jsx
 <OrdinalFrame
    annotations={[
-      { type: "or", valueL 5, category: "tomatoes", label: "5 of these tomatoes" }
+      { type: "or", value: 5, category: "tomatoes", label: "5 of these tomatoes" }
    ]}
  />
 ```
